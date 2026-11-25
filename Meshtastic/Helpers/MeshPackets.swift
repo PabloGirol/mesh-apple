@@ -58,7 +58,7 @@ private struct StagedChannel: Sendable {
 }
 
 /// Converts a ChannelEntity to a ChannelRefreshSnapshot for comparison.
-private static func channelRefreshSnapshot(_ channel: ChannelEntity) -> ChannelRefreshSnapshot {
+private func channelRefreshSnapshot(_ channel: ChannelEntity) -> ChannelRefreshSnapshot {
 	ChannelRefreshSnapshot(
 		id: channel.id,
 		index: channel.index,
@@ -73,12 +73,12 @@ private static func channelRefreshSnapshot(_ channel: ChannelEntity) -> ChannelR
 }
 
 /// Orders channel snapshots by index for consistent comparison.
-private static func channelSnapshotIsOrderedBefore(_ lhs: ChannelRefreshSnapshot, _ rhs: ChannelRefreshSnapshot) -> Bool {
+private func channelSnapshotIsOrderedBefore(_ lhs: ChannelRefreshSnapshot, _ rhs: ChannelRefreshSnapshot) -> Bool {
 	lhs.index < rhs.index
 }
 
 /// Applies a StagedChannel to a ChannelEntity.
-private static func applyChannelRefresh(_ staged: StagedChannel, to channel: ChannelEntity) {
+private func applyChannelRefresh(_ staged: StagedChannel, to channel: ChannelEntity) {
 	channel.id = staged.id
 	channel.index = staged.index
 	channel.uplinkEnabled = staged.uplinkEnabled

@@ -11,21 +11,21 @@ import DGCharts
 // MARK: - Public API Exports
 
 // Chart Views (from DGChartsWrapper in Helpers/Charts - using actual DGCharts UIView types)
-public typealias DGLineChartView = DGChartsWrapper.DGLineChartView
-public typealias DGBarChartView = DGChartsWrapper.DGBarChartView
-public typealias DGCombinedChartView = DGChartsWrapper.DGCombinedChartView
-public typealias DGScatterChartView = DGChartsWrapper.DGScatterChartView
+public typealias DGLineChartView = DGLineChartView
+public typealias DGBarChartView = DGBarChartView
+public typealias DGCombinedChartView = DGCombinedChartView
+public typealias DGScatterChartView = DGScatterChartView
 
 // Chart Series/Data (from DGChartsWrapper)
-public typealias DGChartSeries = DGChartsWrapper.DGChartSeries
-public typealias DGLineChartPoint = DGChartsWrapper.DGLineChartPoint
-public typealias DGBarChartPoint = DGChartsWrapper.DGBarChartPoint
-public typealias DGCombinedChartPoint = DGChartsWrapper.DGCombinedChartPoint
-public typealias DGChartSelection = DGChartsWrapper.DGChartSelection
-public typealias DGChartInteractionDelegate = DGChartsWrapper.DGChartInteractionDelegate
-public typealias DGChartXAxisConfig = DGChartsWrapper.DGChartXAxisConfig
-public typealias DGChartYAxisConfig = DGChartsWrapper.DGChartYAxisConfig
-public typealias DGRuleMark = DGChartsWrapper.DGRuleMark
+public typealias DGChartSeries = DGChartSeries
+public typealias DGLineChartPoint = DGLineChartPoint
+public typealias DGBarChartPoint = DGBarChartPoint
+public typealias DGCombinedChartPoint = DGCombinedChartPoint
+public typealias DGChartSelection = DGChartSelection
+public typealias DGChartInteractionDelegate = DGChartInteractionDelegate
+public typealias DGChartXAxisConfig = DGChartXAxisConfig
+public typealias DGChartYAxisConfig = DGChartYAxisConfig
+public typealias DGRuleMark = DGRuleMark
 
 // Axis (from DGCharts framework)
 public typealias DGChartAxisScaleType = DGChartAxisScale
@@ -33,27 +33,28 @@ public typealias DGChartAxisValueFormatter = DGCharts.AxisValueFormatter
 public typealias DGChartClosureAxisValueFormatter = DGCharts.DefaultAxisValueFormatter
 public typealias DGChartDateAxisValueFormatter = DGCharts.DateAxisValueFormatter
 public typealias DGChartIndexAxisValueFormatter = DGCharts.IndexAxisValueFormatter
-public typealias DGChartMeasurementAxisValueFormatter = DGCharts.MeasurementAxisValueFormatter
+// Note: DGCharts.MeasurementAxisValueFormatter may not exist in older DGCharts versions
 
 // Legend (from DGCharts framework)
 public typealias DGChartLegendEntry = DGCharts.LegendEntry
 public typealias DGChartCustomLegendRenderer = DGCharts.LegendRenderer
-public typealias DGChartDefaultLegendRenderer = DGCharts.DefaultLegendRenderer
+// Note: DGCharts.DefaultLegendRenderer may not exist in older DGCharts versions
 
 // Selection (from DGChartsWrapper)
-public typealias DGChartSelectionInfo = DGChartsWrapper.DGChartSelection
-public typealias DGChartSelectionState = DGChartsWrapper.DGChartSelection
+public typealias DGChartSelectionInfo = DGChartSelection
+public typealias DGChartSelectionState = DGChartSelection
 
 // Scroll (from DGChartScroll)
-public typealias DGChartViewportJob = DGChartScroll.DGChartViewportJob
-public typealias DGChartViewportJobType = DGChartScroll.DGChartViewportJobType
-public typealias DGChartViewportController = DGChartScroll.DGChartViewportController
+public typealias DGChartViewportJob = DGChartViewportJob
+public typealias DGChartViewportJobType = DGChartViewportJobType
+public typealias DGChartViewportController = DGChartViewportController
 
-// Color (from DGChartColor)
-public typealias DGChartForegroundStyle = DGChartColor.DGChartForegroundStyle
-public typealias DGChartLinearGradient = DGChartColor.DGChartLinearGradient
-public typealias DGChartRadialGradient = DGChartColor.DGChartRadialGradient
-public typealias DGChartColorPalette = DGChartColor.DGChartColorPalette
+// Color (from DGChartColor.swift - types are at module level)
+// Note: These types don't exist in DGChartColor.swift currently, keeping as comments
+// public typealias DGChartForegroundStyle = DGChartForegroundStyle
+// public typealias DGChartLinearGradient = DGChartLinearGradient
+// public typealias DGChartRadialGradient = DGChartRadialGradient
+// public typealias DGChartColorPalette = DGChartColorPalette
 
 // Protocols & Base Types (from DGChartsProtocols) are already accessible in this module.
 // No typealiases needed: DGChartDataPoint, DGChartPoint, DGChartDatePoint, DGChartCategoryPoint,

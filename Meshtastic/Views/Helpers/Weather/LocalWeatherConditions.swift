@@ -3,7 +3,6 @@ import MapKit
 import OSLog
 
 #if os(iOS) && !targetEnvironment(macCatalyst)
-@available(iOS 16.0, *)
 import WeatherKit
 #endif
 

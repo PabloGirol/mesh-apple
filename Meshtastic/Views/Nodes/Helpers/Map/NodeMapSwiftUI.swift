@@ -48,12 +48,15 @@ struct NodeMapSwiftUI: View {
 	@AppStorage("enableMapPointsOfInterest") private var showPointsOfInterest: Bool = false
 	@AppStorage("mapLayer") private var selectedMapLayer: MapLayer = .hybrid
 	// Map Configuration
-	@Namespace var mapScope
 	@State private var visibleRegion: MKCoordinateRegion?
+	@State var distance = 10000.0
+
+	#if !MESHTASTIC_IOS15
+	@Namespace var mapScope
 	@State var mapStyle: Any = MapStyle.hybrid(elevation: .flat, pointsOfInterest: .all, showsTraffic: true)
 	@State var position: Any = MKCoordinateRegion()
 	@State var scene: Any?
-	@State var distance = 10000.0
+	#endif
 	@State var isLookingAround = false
 	@State var isShowingAltitude = false
 	@State var isEditingSettings = false

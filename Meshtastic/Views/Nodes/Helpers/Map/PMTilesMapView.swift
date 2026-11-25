@@ -1306,4 +1306,3 @@ public enum OfflineMapPalette {
 		}
 	}
 }
-}

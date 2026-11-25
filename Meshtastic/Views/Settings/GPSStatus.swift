@@ -13,7 +13,7 @@ struct GPSStatus: View {
 	var largeFont: Font = .footnote
 	var smallFont: Font = .caption2
 
-	@ObservedObject var locationsHandler: LocationsHandler = LocationsHandler.shared
+	@ObservedObject var locationsHandler = LocationsHandlerObservable.shared
 	var body: some View {
 
 		if let newLocation = locationsHandler.locationsArray.last {

@@ -546,11 +546,8 @@ public protocol DGChartColorScheme {
 }
 
 // Note: DGDefaultColorScheme is defined in DGChartColor.swift to avoid duplicates
-// Re-export color schemes from DGChartColor.swift
-public typealias DGCategoricalColorScheme = DGChartColor.DGCategoricalColorScheme
-public typealias DGSequentialColorScheme = DGChartColor.DGSequentialColorScheme
-public typealias DGDivergingColorScheme = DGChartColor.DGDivergingColorScheme
-public typealias DGSemanticColorScheme = DGChartColor.DGSemanticColorScheme
+// Note: Color scheme types (DGCategoricalColorScheme, DGSequentialColorScheme, etc.)
+// are defined in DGChartColor.swift in the same module and are directly accessible
 
 // MARK: - Chart View Base
 

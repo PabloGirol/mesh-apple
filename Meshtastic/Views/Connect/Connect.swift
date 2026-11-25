@@ -27,9 +27,12 @@ struct Connect: View {
 	@State private var connectedBatteryLevel: Int32?
 	@State private var firmwareUpdateNotice: FirmwareUpdateNotice?
 	@State var showSecurityVersionNag = false
-	@ObservedObject private var liveActivities = MeshLiveActivityManager.shared
 #if os(iOS) && !targetEnvironment(macCatalyst) && !MESHTASTIC_IOS15
+	@ObservedObject private var liveActivities = MeshLiveActivityManager.shared
 	@ObservedObject private var widgetInventory = WidgetInventory.shared
+#else
+	@ObservedObject private var liveActivities: MeshLiveActivityManager? = nil
+	@ObservedObject private var widgetInventory: WidgetInventory? = nil
 #endif
 	@ObservedObject var manualConnections = ManualConnectionList.shared
 	@StateObject private var nymeaProvisioning = NymeaProvisioningManagerObservable.shared
@@ -423,7 +426,7 @@ struct Connect: View {
 						.textCase(nil)
 					}
 
-#if os(iOS) && !targetEnvironment(macCatalyst)
+#if os(iOS) && !targetEnvironment(macCatalyst) && !MESHTASTIC_IOS15
 					// Widgets don't need a radio; a running Live Activity keeps the row even
 					// under lockdown, so it can always be stopped.
 					if liveActivities.currentMode != nil || !lockdown.isBlockingSession {
@@ -583,7 +586,7 @@ struct Connect: View {
 			}
 			// On the list, not its row: the list redraws with every packet, and a sheet
 			// attached to a row it rebuilds loses its choices mid-edit.
-#if os(iOS) && !targetEnvironment(macCatalyst)
+#if os(iOS) && !targetEnvironment(macCatalyst) && !MESHTASTIC_IOS15
 			.hostedSheet(isPresented: $showingWidgetsSheet) {
 				WidgetsSheet(liveActivities: liveActivities, inventory: widgetInventory)
 			}

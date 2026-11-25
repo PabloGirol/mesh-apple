@@ -10,7 +10,7 @@ import MapKit
 
 struct PositionPopover: View {
 
-	@ObservedObject var locationsHandler = LocationsHandler.shared
+	@ObservedObject var locationsHandler = LocationsHandlerObservable.shared
 	@Environment(\.managedObjectContext) private var context
 	@EnvironmentObject var appState: AppState
 	private var idiom: UIUserInterfaceIdiom { UIDevice.current.userInterfaceIdiom }

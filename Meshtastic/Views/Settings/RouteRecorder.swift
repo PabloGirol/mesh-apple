@@ -20,7 +20,9 @@ struct RouteRecorder: View {
 	@State private var visibleRegion: MKCoordinateRegion?
 	@State var isShowingDetails = false
 	@Namespace var namespace
+	#if !MESHTASTIC_IOS15
 	@Namespace var routerecorderscope
+	#endif
 	@State var recording: RouteEntity?
 	@State var color: Color = .blue
 	@State var activity: Int = 1
@@ -56,10 +58,12 @@ struct RouteRecorder: View {
 					)
 				}
 			}
+			#if !MESHTASTIC_IOS15
 			.modifier(MapControlsModifier(scope: routerecorderscope))
 			.controlSize(.regular)
 			.offset(y: 100)
 			.modifier(MapScopeModifier(scope: routerecorderscope))
+			#endif
 			.safeAreaInset(edge: .bottom) {
 				ZStack {
 					VStack {
@@ -318,6 +322,7 @@ struct RouteRecorder: View {
 
 // MARK: - Runtime availability modifiers
 
+#if !MESHTASTIC_IOS15
 struct MapControlsModifier: ViewModifier {
 	let scope: Namespace.ID
 
@@ -350,6 +355,7 @@ struct MapScopeModifier: ViewModifier {
 		}
 	}
 }
+#endif
 
 #if os(iOS) && !os(visionOS) && !targetEnvironment(macCatalyst)
 /// Fallback for iOS 15/16 - uses MKMapView via UIViewRepresentable

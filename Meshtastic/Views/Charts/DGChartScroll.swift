@@ -308,7 +308,6 @@ public final class DGChartViewportController: ObservableObject {
 
 private struct DGChartViewportControllerKey: EnvironmentKey {
     static let defaultValue: DGChartViewportController = DGChartViewportController()
-    typealias Value = DGChartViewportController
 }
 
 public extension EnvironmentValues {

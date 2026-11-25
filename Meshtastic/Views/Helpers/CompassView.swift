@@ -19,7 +19,7 @@ struct CompassView: View {
 	/// Shown as a sheet it needs a close button; pushed onto a navigation stack it has Back.
 	var showsCloseButton = false
 
-	@ObservedObject private var locationsHandler = LocationsHandler.shared
+	@ObservedObject private var locationsHandler = LocationsHandlerObservable.shared
 
 	// Haptic alignment tracking
 	private let alignmentTolerance: Double = 5.0

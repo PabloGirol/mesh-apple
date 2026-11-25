@@ -15,8 +15,11 @@ struct DiscoveryMapView: View {
 	let userLongitude: Double
 	var isScanning: Bool = false
 
-	@Namespace private var mapScope
 	@State private var mapPosition: MKCoordinateRegion?
+
+	#if !MESHTASTIC_IOS15
+	@Namespace private var mapScope
+	#endif
 
 	private var userCoordinate: CLLocationCoordinate2D? {
 		guard userLatitude != 0.0 || userLongitude != 0.0 else { return nil }

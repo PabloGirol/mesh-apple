@@ -46,7 +46,7 @@ struct DiscoveryHistoryView: View {
 					}
 					.frame(maxWidth: .infinity, maxHeight: .infinity)
 			}
-			} else {
+			else {
 				ForEach(sessions, id: \.timestamp) { session in
 					NavigationLink {
 						sessionDetailView(session)

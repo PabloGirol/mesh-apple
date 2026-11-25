@@ -56,8 +56,6 @@ struct MeshMapMK: View {
 	@AppStorage("enableMapPreciseLocationsOnly") private var preciseLocationsOnly = false
 	/// Map overlay configs
 	@State private var enabledOverlayConfigs: Set<UUID> = []
-	// Map Configuration
-	@Namespace var mapScope
 	// Persisted last-viewed camera region, so the map reopens where the user left it -- independent of
 	// GPS / connected device / node availability at launch. This is what fixes the cold-open default
 	// (0,0) "South Atlantic" view for a location-denied user with no positioned nodes. Stored as four
