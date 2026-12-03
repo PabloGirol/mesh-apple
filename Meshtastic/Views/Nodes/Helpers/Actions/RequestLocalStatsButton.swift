@@ -44,8 +44,14 @@ struct RequestLocalStatsButton: View {
 						.foregroundStyle(.secondary)
 						.lineLimit(1)
 				} icon: {
-					Image("progress.ring.dashed", variableValue: completion)
-						.foregroundStyle(.secondary)
+					if #available(iOS 16.0, *) {
+						Image("progress.ring.dashed", variableValue: completion)
+							.foregroundStyle(.secondary)
+					} else {
+						// iOS 15 fallback: use static image
+						Image("progress.ring.dashed")
+							.foregroundStyle(.secondary)
+					}
 				}.disabled(true)
 			} else {
 				Button(action: requestLocalStats) {

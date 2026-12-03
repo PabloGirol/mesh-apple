@@ -63,7 +63,7 @@ struct SaveChannelQRCode: View {
 
 	var body: some View {
 		CompatNavigationStack {
-			ScrollView {
+			ScrollView(.vertical) {
 				VStack(alignment: .leading, spacing: 18) {
 					header
 					importModePicker
