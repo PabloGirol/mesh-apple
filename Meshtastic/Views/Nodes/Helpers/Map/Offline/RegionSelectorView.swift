@@ -12,6 +12,10 @@
 import SwiftUI
 import MapKit
 
+#if os(iOS) && !targetEnvironment(macCatalyst) && MESHTASTIC_IOS15
+import Meshtastic.Backports.MapKitBackport
+#endif
+
 /// A place to seed the selector with (city, POI, or current location).
 struct OfflineRegionTarget: Identifiable, Hashable {
 	let id = UUID()
@@ -122,6 +126,9 @@ struct RegionSelectorView: View {
 	private let minRectSize: CGFloat = 64
 
 	var body: some View {
+		#if os(iOS) && !targetEnvironment(macCatalyst) && MESHTASTIC_IOS15
+		backportMap
+		#elseif os(iOS) && !targetEnvironment(macCatalyst)
 		if #available(iOS 17.0, *) {
 			swiftUIMap
 		} else {
@@ -131,10 +138,39 @@ struct RegionSelectorView: View {
 				initialRegion: target.region
 			)
 		}
+		#else
+		RegionSelectorMKView(
+			target: target,
+			replacing: replacing,
+			initialRegion: target.region
+		)
+		#endif
 	}
 
-	@available(iOS 17.0, *)
-	private var swiftUIMap: some View {
+	#if os(iOS) && !targetEnvironment(macCatalyst) && MESHTASTIC_IOS15
+	private var backportMap: some View {
+		GeometryReader { geo in
+			MapReader { proxy in
+				ZStack(alignment: .bottom) {
+					// Pan/zoom only, no rotate/pitch: keeps the map north-up so the move handle's
+					// "Move north/south/east/west" VoiceOver actions stay screen-accurate.
+					Map(position: $camera, interactionModes: [.pan, .zoom])
+						.mapStyle(.standard(elevation: .flat, pointsOfInterest: .excludingAll))
+						.onMapCameraChange(frequency: .continuous) { context in
+							currentRegion = context.region
+							frameCameraForSeedIfNeeded(size: geo.size)
+							placeSeededSelection(proxy: proxy, size: geo.size, requireSettled: true)
+							recompute(proxy: proxy, size: geo.size)
+						}
+						.onMapCameraChange(frequency: .onEnd) { _ in
+							placeSeededSelection(proxy: proxy, size: geo.size, requireSettled: false)
+						}
+
+					selectionLayer(proxy: proxy, size: geo.size)
+
+					controlPanel
+						.background(GeometryReader { panelGeo in
+							Color.clear.preference(key: PanelHeightKey.self, value: panelGeo.size.height)
 		GeometryReader { geo in
 			MapReader { proxy in
 				ZStack(alignment: .bottom) {

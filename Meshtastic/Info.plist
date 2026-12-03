@@ -183,6 +183,11 @@
 	<array>
 		<string>bluetooth-central</string>
 		<string>location</string>
+		<string>background-app-refresh</string>
+	</array>
+	<key>BGTaskSchedulerPermittedIdentifiers</key>
+	<array>
+		<string>com.meshtastic.liveactivity.refresh</string>
 	</array>
 	<key>UIFileSharingEnabled</key>
 	<true/>

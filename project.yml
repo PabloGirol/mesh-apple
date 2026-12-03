@@ -216,6 +216,8 @@ targets:
         type: syncedFolder
       - path: "Meshtastic/Tips"
         type: syncedFolder
+      - path: "Meshtastic/Backports"
+        type: syncedFolder
       - path: "Meshtastic/Views"
         type: syncedFolder
       - path: "Meshtastic/Resources/images"

@@ -13,6 +13,7 @@ import OSLog
 // preventing potential race conditions and crashes related to UI updates from background threads.
 @MainActor
 final class LocationsHandler: NSObject {
+	static let shared = LocationsHandler()
 	public var manager = CLLocationManager()
 	private var background: AnyObject? // CLBackgroundActivitySession on iOS 17+
 	private var locationDeliveryStarted = false
@@ -364,7 +365,7 @@ final class LocationsHandler: NSObject {
 final class LocationsHandlerObservable: ObservableObject {
 	static let shared = LocationsHandlerObservable()
 
-	private let handler = LocationsHandler()
+	private let handler = LocationsHandler.shared
 
 	var locationsArray: [CLLocation] {
 		get { handler.locationsArray }

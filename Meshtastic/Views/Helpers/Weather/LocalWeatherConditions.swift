@@ -3,7 +3,11 @@ import MapKit
 import OSLog
 
 #if os(iOS) && !targetEnvironment(macCatalyst)
+#if !MESHTASTIC_IOS15
 import WeatherKit
+#else
+import Meshtastic.Backports.WeatherKitBackport
+#endif
 #endif
 
 struct LocalWeatherConditions: View {
@@ -62,35 +66,32 @@ struct LocalWeatherConditions: View {
 				.padding(.bottom, -15)
 			}
 			.task {
-				if #available(iOS 16.0, *) {
-					await fetchWeather()
-				}
+				await fetchWeather()
 			}
 		}
 	}
 
-	@available(iOS 16.0, *)
 	private func fetchWeather() async {
 		do {
 			if location != nil {
-				let weather = try await WeatherService.shared.weather(for: location!)
+				let weather = try await WeatherService.shared.currentWeather(for: location!)
 				let numFormatter = NumberFormatter()
 				let measurementFormatter = MeasurementFormatter()
 				numFormatter.maximumFractionDigits = 0
 				measurementFormatter.numberFormatter = numFormatter
 				measurementFormatter.unitStyle = .short
 				measurementFormatter.locale = Locale.current
-				conditionDescription = weather.currentWeather.condition.description
-				temperature = measurementFormatter.string(from: weather.currentWeather.temperature)
-				dewPoint = measurementFormatter.string(from: weather.currentWeather.dewPoint)
-				humidity = Int(weather.currentWeather.humidity * 100)
-				pressure = weather.currentWeather.pressure
-				windSpeed = measurementFormatter.string(from: weather.currentWeather.wind.speed)
-				windGust = measurementFormatter.string(from: weather.currentWeather.wind.gust ?? Measurement(value: 0.0, unit: weather.currentWeather.wind.gust!.unit))
-				windDirection = weather.currentWeather.wind.direction
-				windCompassDirection = weather.currentWeather.wind.compassDirection.description
-				symbolName = weather.currentWeather.symbolName
-				let attribution = try await WeatherService.shared.attribution
+				conditionDescription = weather.condition.description
+				temperature = measurementFormatter.string(from: weather.temperature)
+				dewPoint = measurementFormatter.string(from: weather.dewPoint)
+				humidity = Int(weather.humidity * 100)
+				pressure = weather.pressure
+				windSpeed = measurementFormatter.string(from: weather.wind.speed)
+				windGust = weather.wind.gust.map { measurementFormatter.string(from: $0) } ?? ""
+				windDirection = weather.wind.direction
+				windCompassDirection = weather.wind.compassDirection.description
+				symbolName = weather.symbolName
+				let attribution = try await WeatherService.shared.attribution()
 				attributionLink = attribution.legalPageURL
 				attributionLogo = colorScheme == .light ? attribution.combinedMarkLightURL : attribution.combinedMarkDarkURL
 			}

@@ -11,6 +11,10 @@
 import SwiftUI
 import MapKit
 
+#if os(iOS) && !targetEnvironment(macCatalyst) && MESHTASTIC_IOS15
+import Meshtastic.Backports.MapKitBackport
+#endif
+
 struct GeofenceBoundsSelectorView: View {
 	/// Where to center the map when there is no existing box (the waypoint's location).
 	let center: CLLocationCoordinate2D
@@ -54,6 +58,9 @@ struct GeofenceBoundsSelectorView: View {
 	}
 
 	var body: some View {
+		#if os(iOS) && !targetEnvironment(macCatalyst) && MESHTASTIC_IOS15
+		backportMap
+		#elseif os(iOS) && !targetEnvironment(macCatalyst)
 		if #available(iOS 17.0, *) {
 			swiftUIMap
 		} else {
@@ -64,10 +71,28 @@ struct GeofenceBoundsSelectorView: View {
 				initialRegion: initialRegion
 			)
 		}
+		#else
+		GeofenceBoundsSelectorMKView(
+			center: center,
+			initialBounds: initialBounds,
+			onComplete: onComplete,
+			initialRegion: initialRegion
+		)
+		#endif
 	}
 
-	@available(iOS 17.0, *)
-	private var swiftUIMap: some View {
+	#if os(iOS) && !targetEnvironment(macCatalyst) && MESHTASTIC_IOS15
+	private var backportMap: some View {
+		SheetNavigationStack {
+			GeometryReader { geo in
+				MapReader { proxy in
+					ZStack(alignment: .bottom) {
+						// Pan/zoom only, no rotate/pitch: keeps the map north-up so the move handle's
+						// "Move north/south/east/west" VoiceOver actions stay screen-accurate.
+						Map(position: $camera, interactionModes: [.pan, .zoom])
+							.mapStyle(.standard(elevation: .flat, pointsOfInterest: .excludingAll))
+							.onMapCameraChange(frequency: .continuous) { context in
+								currentRegion = context.region
 		SheetNavigationStack {
 			GeometryReader { geo in
 				MapReader { proxy in

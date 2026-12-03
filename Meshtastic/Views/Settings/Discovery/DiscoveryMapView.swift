@@ -9,6 +9,10 @@
 import MapKit
 import SwiftUI
 
+#if os(iOS) && !targetEnvironment(macCatalyst) && MESHTASTIC_IOS15
+import Meshtastic.Backports.MapKitBackport
+#endif
+
 struct DiscoveryMapView: View {
 	let discoveredNodes: [DiscoveredNodeEntity]
 	let userLatitude: Double
@@ -67,6 +71,9 @@ struct DiscoveryMapView: View {
 	}
 
 	var body: some View {
+		#if os(iOS) && !targetEnvironment(macCatalyst) && MESHTASTIC_IOS15
+		backportMap
+		#elseif os(iOS) && !targetEnvironment(macCatalyst)
 		if #available(iOS 17.0, *) {
 			swiftUIMap
 		} else {
@@ -79,8 +86,55 @@ struct DiscoveryMapView: View {
 				mapPosition: $mapPosition
 			)
 		}
+		#else
+		DiscoveryMapMKView(
+			discoveredNodes: discoveredNodes,
+			userCoordinate: userCoordinate,
+			nodesWithPosition: nodesWithPosition,
+			isScanning: isScanning,
+			fittedRegion: fittedRegion,
+			mapPosition: $mapPosition
+		)
+		#endif
 	}
 
+	#if os(iOS) && !targetEnvironment(macCatalyst) && MESHTASTIC_IOS15
+	private var backportMap: some View {
+		ZStack {
+			Map(position: $mapPosition) {
+				// User position
+				if let userCoord = userCoordinate {
+					Annotation("You", coordinate: userCoord) {
+						Image(systemName: "person.circle.fill")
+							.foregroundStyle(.orange)
+							.font(.title2)
+					}
+				}
+
+				// Discovered node annotations
+				ForEach(nodesWithPosition, id: \.nodeNum) { node in
+					let coord = CLLocationCoordinate2D(latitude: node.latitude, longitude: node.longitude)
+					let nodeColor = Color(UIColor(hex: UInt32(node.nodeNum)))
+
+					Annotation(node.displayName, coordinate: coord) {
+						VStack(spacing: 2) {
+							CircleText(
+								text: node.shortName.isEmpty ? String(node.nodeNum.toHex().suffix(4)) : node.shortName,
+								color: nodeColor,
+								circleSize: 30
+							)
+							Image(systemName: node.iconName)
+								.font(.caption2)
+								.foregroundStyle(nodeColor)
+						}
+						.accessibilityElement(children: .combine)
+						.accessibilityLabel(node.displayName)
+					}
+				}
+			}
+		}
+	}
+	#else
 	@available(iOS 17.0, *)
 	private var swiftUIMap: some View {
 		ZStack {

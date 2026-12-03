@@ -10,7 +10,14 @@ import CoreLocation
 import DGCharts
 import OSLog
 import SwiftUI
+
+#if os(iOS) && !targetEnvironment(macCatalyst)
+#if !MESHTASTIC_IOS15
 import WeatherKit
+#else
+import Meshtastic.Backports.WeatherKitBackport
+#endif
+#endif
 
 struct NodeWeatherForecastView: View {
 	var location: CLLocation
@@ -26,7 +33,7 @@ struct NodeWeatherForecastView: View {
 		.background()
 		.task {
 			do {
-				let weather = try await WeatherService.shared.weather(for: location, including: .hourly).forecast
+				let weather = try await WeatherService.shared.hourlyForecast(for: location)
 				let locale = NSLocale.current as NSLocale
 				let localeUnit = locale.object(forKey: NSLocale.Key(rawValue: "kCFLocaleTemperatureUnitKey"))
 				let targetUnit: UnitTemperature = (localeUnit as? String) == "Fahrenheit" ? .fahrenheit : .celsius

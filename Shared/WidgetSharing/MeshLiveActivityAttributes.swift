@@ -25,10 +25,19 @@ enum LiveActivityMode: Codable, Hashable {
 	}
 }
 
-#if os(iOS) && !targetEnvironment(macCatalyst) && canImport(ActivityKit)
+#if os(iOS) && !targetEnvironment(macCatalyst)
+#if !MESHTASTIC_IOS15
 import ActivityKit
 
 struct MeshLiveActivityAttributes: ActivityAttributes {
+#else
+import Meshtastic.Backports.LiveActivityBackport
+
+struct MeshLiveActivityAttributes: ActivityAttributes, LiveActivityAttributesProtocol {
+    var modeKey: String {
+        "\(mode)"
+    }
+#endif
 	let mode: LiveActivityMode
 	/// When it started. The system ends a Live Activity after 8 hours, so the
 	/// views can say when updates stop.

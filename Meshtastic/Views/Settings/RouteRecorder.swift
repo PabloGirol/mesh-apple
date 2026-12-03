@@ -12,6 +12,10 @@ import CoreLocation
 import CoreMotion
 import OSLog
 
+#if os(iOS) && !targetEnvironment(macCatalyst) && MESHTASTIC_IOS15
+import Meshtastic.Backports.MapKitBackport
+#endif
+
 struct RouteRecorder: View {
 
 	@ObservedObject var locationsHandler: LocationsHandlerObservable = LocationsHandlerObservable.shared
@@ -30,6 +34,27 @@ struct RouteRecorder: View {
 	var body: some View {
 		VStack {
 			ZStack {
+				#if os(iOS) && !targetEnvironment(macCatalyst) && MESHTASTIC_IOS15
+				Map {
+					UserAnnotation()
+					/// Route Lines
+					let lineCoords = locationsHandler.locationsArray.compactMap({(position) -> CLLocationCoordinate2D in
+						return position.coordinate
+					})
+
+					let gradient = LinearGradient(
+						colors: [color],
+						startPoint: .leading, endPoint: .trailing
+					)
+					let dashed = StrokeStyle(
+						lineWidth: 3,
+						lineCap: .round, lineJoin: .round, dash: [10, 10]
+					)
+					MapPolyline(coordinates: lineCoords)
+						.stroke(gradient, style: dashed)
+
+				}
+				#elseif os(iOS) && !targetEnvironment(macCatalyst)
 				if #available(iOS 17.0, *) {
 					Map(scope: routerecorderscope) {
 						UserAnnotation()
@@ -57,8 +82,15 @@ struct RouteRecorder: View {
 						position: $visibleRegion
 					)
 				}
+				#else
+				RouteRecorderMapView(
+					locations: locationsHandler.locationsArray,
+					color: color,
+					position: $visibleRegion
+				)
+				#endif
 			}
-			#if !MESHTASTIC_IOS15
+			#if os(iOS) && !targetEnvironment(macCatalyst) && !MESHTASTIC_IOS15
 			.modifier(MapControlsModifier(scope: routerecorderscope))
 			.controlSize(.regular)
 			.offset(y: 100)

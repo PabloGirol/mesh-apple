@@ -9,7 +9,11 @@ import MapKit
 import CoreData
 
 #if os(iOS) && !targetEnvironment(macCatalyst)
+#if !MESHTASTIC_IOS15
 @available(iOS 17.0, *)
+#else
+import Meshtastic.Backports.MapKitBackport
+#endif
 struct NodeMapContent: MapContent {
 
 	var node: NodeInfoEntity
@@ -211,16 +215,5 @@ struct NodeMapContent: MapContent {
 		NodeMapContent.arrowImageCache.setObject(image, forKey: key)
 		return image
 	}
-}
-#else
-/// Stub types for iOS 15 / non-iOS platforms where MapContent is unavailable.
-struct NodeMapContent {
-	var node: NodeInfoEntity
-	let positions: [PositionEntity]
-	let displayScale: CGFloat
-
-	@AppStorage("meshMapShowNodeHistory") private var showNodeHistory = false
-	@AppStorage("meshMapShowRouteLines") private var showRouteLines = false
-	@AppStorage("enableMapConvexHull") private var showConvexHull = false
 }
 #endif

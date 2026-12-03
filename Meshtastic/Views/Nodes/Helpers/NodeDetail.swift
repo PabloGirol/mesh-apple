@@ -5,12 +5,19 @@
 
 import SwiftUI
 import Foundation
-import WeatherKit
 import MapKit
 import CoreLocation
 import OSLog
 import CoreData
 import MeshtasticProtobufs
+
+#if os(iOS) && !targetEnvironment(macCatalyst)
+#if !MESHTASTIC_IOS15
+import WeatherKit
+#else
+import Meshtastic.Backports.WeatherKitBackport
+#endif
+#endif
 
 extension NSNotification.Name {
 	static let nodeLogAvailabilityDidChange = NSNotification.Name("nodeLogAvailabilityDidChange")

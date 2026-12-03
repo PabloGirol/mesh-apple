@@ -10,6 +10,39 @@ import SwiftUI
 /// Version tuple for availability checks (iOS, macOS)
 public typealias VersionTuple = (iOS: Int, macOS: Int)
 
+#if os(iOS) && !targetEnvironment(macCatalyst) && MESHTASTIC_IOS15
+// iOS 15 compatibility shim for the new onChange syntax (iOS 17+)
+extension View {
+	/// Backports the new `onChange(of:initial:_:)` syntax to iOS 15.
+	/// On iOS 17+, uses the native implementation. On iOS 15, wraps the old `onChange(of:perform:)` with old value tracking.
+	@ViewBuilder
+	func onChange<V: Equatable>(of value: V, initial: Bool = false, _ action: @escaping (V, V) -> Void) -> some View {
+		if #available(iOS 17.0, *) {
+			self.onChange(of: value, initial: initial) { old, new in action(old, new) }
+		} else {
+			// Use a custom modifier to track the old value on iOS 15
+			modifier(_OnChangeModifier(value: value, initial: initial, action: action))
+		}
+	}
+}
+
+@available(iOS, introduced: 15.0, deprecated: 17.0, message: "Use native onChange instead")
+private struct _OnChangeModifier<V: Equatable>: ViewModifier {
+	let value: V
+	let initial: Bool
+	let action: (V, V) -> Void
+	@State private var oldValue: V?
+
+	func body(content: Content) -> some View {
+		content
+			.onChange(of: value) { newValue in
+				let previous = oldValue ?? (initial ? value : newValue)
+				action(previous, newValue)
+				oldValue = newValue
+			}
+}
+#endif
+
 extension View {
 	func onFirstAppear(_ action: @escaping () -> Void) -> some View {
 		modifier(FirstAppear(action: action))
