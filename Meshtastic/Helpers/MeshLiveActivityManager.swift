@@ -22,8 +22,6 @@ import OSLog
 #if os(iOS) && !targetEnvironment(macCatalyst)
 #if !MESHTASTIC_IOS15
 import ActivityKit
-#else
-import Meshtastic.Backports.LiveActivityBackport
 #endif
 #endif
 

@@ -11,8 +11,6 @@ import CoreData
 #if os(iOS) && !targetEnvironment(macCatalyst)
 #if !MESHTASTIC_IOS15
 @available(iOS 17.0, *)
-#else
-import Meshtastic.Backports.MapKitBackport
 #endif
 struct NodeMapContent: MapContent {
 

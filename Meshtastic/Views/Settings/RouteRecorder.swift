@@ -12,10 +12,6 @@ import CoreLocation
 import CoreMotion
 import OSLog
 
-#if os(iOS) && !targetEnvironment(macCatalyst) && MESHTASTIC_IOS15
-import Meshtastic.Backports.MapKitBackport
-#endif
-
 struct RouteRecorder: View {
 
 	@ObservedObject var locationsHandler: LocationsHandlerObservable = LocationsHandlerObservable.shared

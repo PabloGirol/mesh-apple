@@ -11,10 +11,6 @@
 import SwiftUI
 import MapKit
 
-#if os(iOS) && !targetEnvironment(macCatalyst) && MESHTASTIC_IOS15
-import Meshtastic.Backports.MapKitBackport
-#endif
-
 struct GeofenceBoundsSelectorView: View {
 	/// Where to center the map when there is no existing box (the waypoint's location).
 	let center: CLLocationCoordinate2D

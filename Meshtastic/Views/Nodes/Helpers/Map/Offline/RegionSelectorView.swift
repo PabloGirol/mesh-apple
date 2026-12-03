@@ -12,10 +12,6 @@
 import SwiftUI
 import MapKit
 
-#if os(iOS) && !targetEnvironment(macCatalyst) && MESHTASTIC_IOS15
-import Meshtastic.Backports.MapKitBackport
-#endif
-
 /// A place to seed the selector with (city, POI, or current location).
 struct OfflineRegionTarget: Identifiable, Hashable {
 	let id = UUID()

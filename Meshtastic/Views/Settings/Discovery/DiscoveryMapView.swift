@@ -9,10 +9,6 @@
 import MapKit
 import SwiftUI
 
-#if os(iOS) && !targetEnvironment(macCatalyst) && MESHTASTIC_IOS15
-import Meshtastic.Backports.MapKitBackport
-#endif
-
 struct DiscoveryMapView: View {
 	let discoveredNodes: [DiscoveredNodeEntity]
 	let userLatitude: Double

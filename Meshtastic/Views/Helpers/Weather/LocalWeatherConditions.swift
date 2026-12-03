@@ -5,8 +5,6 @@ import OSLog
 #if os(iOS) && !targetEnvironment(macCatalyst)
 #if !MESHTASTIC_IOS15
 import WeatherKit
-#else
-import Meshtastic.Backports.WeatherKitBackport
 #endif
 #endif
 
