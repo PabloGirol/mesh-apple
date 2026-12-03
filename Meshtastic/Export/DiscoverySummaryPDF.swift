@@ -202,7 +202,7 @@ enum DiscoverySummaryPDF {
 			drawSectionHeading("Session Overview")
 			drawRow("Presets Scanned", session.presetsScanned.replacingOccurrences(of: ",", with: ", "))
 			for result in session.presetResults where result.dwellDurationSeconds > 0 {
-				drawRow("\(result.presetName) Dwell", formatDwellDuration(result.dwellDurationSeconds))
+				drawRow("\(result.presetName) Dwell", formatDwellDuration(Int(result.dwellDurationSeconds)))
 			}
 			let totalDwell = session.presetResults.reduce(0) { $0 + $1.dwellDurationSeconds }
 			if totalDwell > 0 {
