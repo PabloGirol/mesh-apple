@@ -198,6 +198,8 @@ struct DiscoveryMapView: View {
 		}
 	}
 }
+	#endif
+}
 
 #if os(iOS) && !os(visionOS) && !targetEnvironment(macCatalyst)
 /// Fallback for iOS 15/16 - uses MKMapView via UIViewRepresentable

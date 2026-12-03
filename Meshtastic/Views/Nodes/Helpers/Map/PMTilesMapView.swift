@@ -1305,4 +1305,3 @@ public enum OfflineMapPalette {
 		default: return nil
 		}
 	}
-}

@@ -40,6 +40,7 @@ private struct _OnChangeModifier<V: Equatable>: ViewModifier {
 				action(previous, newValue)
 				oldValue = newValue
 			}
+	}
 }
 #endif
 
