@@ -20,11 +20,11 @@ public enum MapCameraPosition: Equatable {
     case item(MKMapItem)
     case rect(MKMapRect)
 
-    public static func region(_ region: MKCoordinateRegion) -> MapCameraPosition {
+    public static func regionPosition(_ region: MKCoordinateRegion) -> MapCameraPosition {
         .region(region)
     }
 
-    public static func camera(_ camera: MapCamera) -> MapCameraPosition {
+    public static func cameraPosition(_ camera: MapCamera) -> MapCameraPosition {
         .camera(camera)
     }
 }

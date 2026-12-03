@@ -105,7 +105,7 @@ struct RegionSelectorView: View {
         self.target = target
         self.replacing = replacing
         if #available(iOS 17.0, *) {
-            _camera = State(initialValue: MapCameraPosition.region(target.region) as Any)
+            _camera = State(initialValue: MapCameraPosition.regionPosition(target.region) as Any)
         } else {
             _camera = State(initialValue: target.region as Any)
         }
@@ -246,7 +246,6 @@ struct RegionSelectorView: View {
     @Namespace private var mapScope
 	#else
 	#endif
-}
 
     // MARK: - Selection rectangle (dim + border + drag/resize handles)
 
@@ -439,7 +438,7 @@ struct RegionSelectorView: View {
         let visibleTopLat = Self.mercatorLat(centerY - size.height / 2 * worldPerPoint)
         let visibleBottomLat = Self.mercatorLat(centerY + size.height / 2 * worldPerPoint)
         if #available(iOS 17.0, *) {
-                camera = MapCameraPosition.region(MKCoordinateRegion(
+                camera = MapCameraPosition.regionPosition(MKCoordinateRegion(
                     center: CLLocationCoordinate2D(latitude: Self.mercatorLat(centerY), longitude: centerX * 360 - 180),
                     span: MKCoordinateSpan(
                         latitudeDelta: visibleTopLat - visibleBottomLat,

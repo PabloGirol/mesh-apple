@@ -389,6 +389,7 @@ struct DiscoveryMapMKView: UIViewRepresentable {
 		}
 	}
 }
+}
 #else
 typealias DiscoveryMapMKView = EmptyView
 #endif

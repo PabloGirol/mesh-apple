@@ -184,7 +184,6 @@ struct GeofenceBoundsSelectorView: View {
     @Namespace private var mapScope
 	#else
 	#endif
-}
 
     // MARK: - Selection rectangle (dim + border + drag/resize handles)
 
