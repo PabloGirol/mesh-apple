@@ -82,7 +82,7 @@ struct MeshLiveActivityAttributes: ActivityAttributes {
 	}
 }
 #else
-import LiveActivityBackport
+// LiveActivityBackport is in the same target (syncedFolder), no module import needed
 
 struct MeshLiveActivityAttributes: ActivityAttributes, LiveActivityAttributesProtocol {
 	let mode: LiveActivityMode

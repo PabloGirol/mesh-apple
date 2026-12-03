@@ -130,7 +130,7 @@ struct DiscoveryMapView: View {
 			}
 		}
 	}
-	#else
+	#elseif os(iOS) && !targetEnvironment(macCatalyst)
 	@available(iOS 17.0, *)
 	private var swiftUIMap: some View {
 		ZStack {
