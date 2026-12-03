@@ -197,7 +197,6 @@ struct DiscoveryMapView: View {
 			}
 		}
 	}
-}
 	#endif
 }
 

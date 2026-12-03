@@ -386,7 +386,6 @@ struct GeofenceBoundsSelectorView: View {
             maxLat: topLat - rect.minY * latPerPx
         )
     }
-}
 	#endif
 }
 

@@ -703,7 +703,6 @@ struct RegionSelectorView: View {
         )
         dismiss()
     }
-}
 	#endif
 }
 
