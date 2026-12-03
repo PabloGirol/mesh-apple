@@ -492,12 +492,20 @@ private struct TraceRouteShareChain: View {
 			if stop.viaMqtt {
 				// The badge goes beside a name that fits on one line, and under one that doesn't, so
 				// the name keeps the full width rather than being cut off.
-				ViewThatFits(in: .horizontal) {
-					HStack(spacing: 8) {
-						name(stop, isEndpoint: isEndpoint)
-							.fixedSize()
-						mqttBadge
+				if #available(iOS 16.0, *) {
+					ViewThatFits(in: .horizontal) {
+						HStack(spacing: 8) {
+							name(stop, isEndpoint: isEndpoint)
+								.fixedSize()
+							mqttBadge
+						}
+						VStack(alignment: .leading, spacing: 3) {
+							name(stop, isEndpoint: isEndpoint)
+							mqttBadge
+						}
 					}
+				} else {
+					// iOS 15 fallback: just use VStack
 					VStack(alignment: .leading, spacing: 3) {
 						name(stop, isEndpoint: isEndpoint)
 						mqttBadge
