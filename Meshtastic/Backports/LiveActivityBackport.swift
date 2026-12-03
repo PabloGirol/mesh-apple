@@ -189,7 +189,7 @@ public final class Activity<Attributes: ActivityAttributes>: ObservableObject, I
 public enum ActivityDismissalPolicy: Sendable {
     case immediate
     case after(Date)
-    case default
+    case defaultPolicy
 }
 
 // MARK: - Activity Request
