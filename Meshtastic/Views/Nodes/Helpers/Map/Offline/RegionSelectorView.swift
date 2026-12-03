@@ -193,6 +193,61 @@ struct RegionSelectorView: View {
     }
     #elseif os(iOS) && !targetEnvironment(macCatalyst)
 
+    @available(iOS 17.0, *)
+    private var swiftUIMap: some View {
+        GeometryReader { geo in
+            MapReader { proxy in
+                ZStack(alignment: .bottom) {
+                    // Pan/zoom only, no rotate/pitch: keeps the map north-up so the move handle's
+                    // "Move north/south/east/west" VoiceOver actions stay screen-accurate.
+                    Map(position: $camera, interactionModes: [.pan, .zoom], scope: mapScope)
+                        .mapStyle(.standard(elevation: .flat, pointsOfInterest: .excludingAll))
+                        .onMapCameraChange(frequency: .continuous) { context in
+                            currentRegion = context.region
+                            frameCameraForSeedIfNeeded(size: geo.size)
+                            placeSeededSelection(proxy: proxy, size: geo.size, requireSettled: true)
+                            recompute(proxy: proxy, size: geo.size)
+                        }
+                        .onMapCameraChange(frequency: .onEnd) { _ in
+                            placeSeededSelection(proxy: proxy, size: geo.size, requireSettled: false)
+                        }
+
+                    selectionLayer(proxy: proxy, size: geo.size)
+
+                    controlPanel
+                        .background(GeometryReader { panelGeo in
+                            Color.clear.preference(key: PanelHeightKey.self, value: panelGeo.size.height)
+                        })
+                }
+                .onPreferenceChange(PanelHeightKey.self) { controlPanelHeight = $0 }
+                .onAppear {
+                    currentRegion = target.region
+                    initRect(size: geo.size)
+                    recompute(proxy: proxy, size: geo.size)
+                }
+                .onChange(of: geo.size) { _, newSize in
+                    clampRect(to: newSize)
+                    recompute(proxy: proxy, size: newSize)
+                }
+                .onChange(of: controlPanelHeight) {
+                    clampRect(to: geo.size)
+                    // The panel height is what the seed framing was waiting on.
+                    frameCameraForSeedIfNeeded(size: geo.size)
+                    recompute(proxy: proxy, size: geo.size)
+                }
+            }
+        }
+        .navigationTitle("Choose Area")
+        .navigationBarTitleDisplayMode(.inline)
+        .task(id: estimateKey) { await runEstimate() }
+    }
+
+    @available(iOS 17.0, *)
+    @Namespace private var mapScope
+	#else
+	#endif
+}
+
     // MARK: - Selection rectangle (dim + border + drag/resize handles)
 
     @available(iOS 17.0, *)
@@ -703,7 +758,6 @@ struct RegionSelectorView: View {
         )
         dismiss()
     }
-	#endif
 }
 
 #if os(iOS) && !os(visionOS) && !targetEnvironment(macCatalyst)

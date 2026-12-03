@@ -130,6 +130,62 @@ struct GeofenceBoundsSelectorView: View {
     }
     #elseif os(iOS) && !targetEnvironment(macCatalyst)
 
+    @available(iOS 17.0, *)
+    private var swiftUIMap: some View {
+        SheetNavigationStack {
+            GeometryReader { geo in
+                MapReader { proxy in
+                    ZStack(alignment: .bottom) {
+                        Map(position: $camera, interactionModes: [.pan, .zoom], scope: mapScope)
+                            .mapStyle(.standard(elevation: .flat, pointsOfInterest: .excludingAll))
+                            .onMapCameraChange(frequency: .continuous) { context in
+                                currentRegion = context.region
+                                recompute(proxy: proxy, size: geo.size)
+                            }
+
+                        selectionLayer(proxy: proxy, size: geo.size)
+
+                        instructionPanel
+                    }
+                    .onAppear {
+                        currentRegion = initialRegion
+                        initRect(proxy: proxy, size: geo.size)
+                        recompute(proxy: proxy, size: geo.size)
+                    }
+                    .onChange(of: geo.size) { _, newSize in
+                        clampRect(proxy: proxy, to: newSize)
+                        recompute(proxy: proxy, size: newSize)
+                    }
+                }
+            }
+            .navigationTitle("Geofence Area")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button {
+                        dismiss()
+                    } label: {
+                        Image(systemName: "xmark")
+                    }
+                    .accessibilityLabel(String(localized: "Cancel", comment: "VoiceOver: dismiss the geofence area selector"))
+                }
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Done") {
+                        if let bounds { onComplete(bounds) }
+                        dismiss()
+                    }
+                    .disabled(bounds == nil)
+                }
+            }
+        }
+    }
+
+    @available(iOS 17.0, *)
+    @Namespace private var mapScope
+	#else
+	#endif
+}
+
     // MARK: - Selection rectangle (dim + border + drag/resize handles)
 
     @available(iOS 17.0, *)
@@ -386,7 +442,6 @@ struct GeofenceBoundsSelectorView: View {
             maxLat: topLat - rect.minY * latPerPx
         )
     }
-	#endif
 }
 
 #if os(iOS) && !os(visionOS) && !targetEnvironment(macCatalyst)

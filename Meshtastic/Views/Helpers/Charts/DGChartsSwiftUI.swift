@@ -1572,7 +1572,7 @@ public struct DGCombinedChartSwiftUI: UIViewRepresentable {
     }
 }
 
-// MARK: - Re-export key types from DGChartsWrapper (same module, no prefix needed)
+// MARK: - Re-export key types (same module, no prefix needed)
 
 public typealias DGChartXAxisConfig = DGChartXAxisConfig
 public typealias DGChartYAxisConfig = DGChartYAxisConfig

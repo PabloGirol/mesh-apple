@@ -196,7 +196,8 @@ struct DiscoveryMapView: View {
 				}
 			}
 		}
-	}
+	#else
+		private var swiftUIMap: some View { EmptyView() }
 	#endif
 }
 
