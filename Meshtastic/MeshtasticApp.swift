@@ -233,8 +233,8 @@ struct MeshtasticAppleApp: App {
 						Logger.services.error("🧪 [App] Map file import failed: \(error.localizedDescription, privacy: .public) (launch argument)")
 					}
 				}
-			}
-		}
+	}
+	}
 	#endif
 
 	/// Runs the work the app owes at backgrounding — the main-context save, then the
