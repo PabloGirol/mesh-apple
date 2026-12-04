@@ -7,6 +7,10 @@
 
 import SwiftUI
 
+#if MESHTASTIC_IOS15
+typealias AttributedString = NSAttributedString
+#endif
+
 /// Confirms or picks the LoRa region. The draft starts on the region the phone's region
 /// setting points at when the radio has none. Continue waits for a region this app can
 /// write back.

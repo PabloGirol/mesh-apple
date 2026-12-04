@@ -64,12 +64,12 @@ extension MeshBeaconConfigEntity {
 
 	@objc(addBroadcastTargets:)
 	public func addToBroadcastTargets(_ values: NSSet) {
-		mutableSetValue(forKey: "broadcastTargets").unionSet(values)
+		mutableSetValue(forKey: "broadcastTargets").unionSet(values as! Set<AnyHashable>)
 	}
 
 	@objc(removeBroadcastTargets:)
 	public func removeFromBroadcastTargets(_ values: NSSet) {
-		mutableSetValue(forKey: "broadcastTargets").minusSet(values)
+		mutableSetValue(forKey: "broadcastTargets").minusSet(values as! Set<AnyHashable>)
 	}
 }
 

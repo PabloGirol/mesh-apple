@@ -158,7 +158,7 @@ extension MetricsChartSeries {
 		return ChartSeriesData(
 			id: id,
 			name: name,
-			color: foregroundStyle(nil)?.resolve(in: EnvironmentValues()) ?? AnyShapeStyle(Color.primary),
+			color: foregroundStyle(nil)?.resolve(in: EnvironmentValues()) ?? AnyShapeStyle(Color.primary as Color),
 			chartType: chartType.toDGChartsType(),
 			points: points,
 			lineWidth: lineWidth,

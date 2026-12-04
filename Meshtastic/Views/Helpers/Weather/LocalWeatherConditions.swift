@@ -8,6 +8,16 @@ import WeatherKit
 #endif
 #endif
 
+#if MESHTASTIC_IOS15
+extension Wind {
+	var compassDirection: CompassDirection {
+		let directions = ["N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW"]
+		let index = Int((direction.value + 11.25) / 22.5) % 16
+		return CompassDirection(rawValue: directions[index]) ?? .N
+	}
+}
+#endif
+
 struct LocalWeatherConditions: View {
 	@State var location: CLLocation?
 	/// Weather
@@ -53,9 +63,11 @@ struct LocalWeatherConditions: View {
 						    .frame(height: 10)
 					} placeholder: {
 						ProgressView()
+#if !MESHTASTIC_IOS15
 							.ifAvailable(.init(iOS: 16, macOS: 13)) { view in
 								view.controlSize(.mini)
 							}
+#endif
 					}
 					Link("Other data sources", destination: attributionLink ?? URL(string: "https://weather-data.apple.com/legal-attribution.html")!)
 						.font(.caption2)

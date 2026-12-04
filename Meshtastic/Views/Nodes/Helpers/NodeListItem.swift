@@ -39,7 +39,7 @@ struct NodeRowRefreshKey: Equatable {
 
 	@MainActor init(_ node: NodeInfoEntity) {
 		lastHeard = node.lastHeard
-		heardOnCurrentLora = node.heardOnCurrentLora
+		heardOnCurrentLora = node.heardOnCurrentLora != 0
 	}
 }
 
@@ -120,7 +120,7 @@ struct NodeListRowSummary {
 		isStoreForwardRouter = node.isStoreForwardRouter
 
 		let latestDeviceMetrics = includeDeviceMetrics ? node.latestDeviceMetrics : nil
-		batteryLevel = latestDeviceMetrics?.batteryLevel
+		batteryLevel = latestDeviceMetrics?.batteryLevel != nil ? Int32(latestDeviceMetrics!.batteryLevel) : nil
 		hasDeviceMetrics = latestDeviceMetrics != nil
 		let latestPosition = includePosition ? node.latestPosition : nil
 		hasPosition = latestPosition != nil

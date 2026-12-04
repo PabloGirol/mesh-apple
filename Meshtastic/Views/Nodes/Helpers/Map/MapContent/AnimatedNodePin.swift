@@ -2,6 +2,16 @@ import SwiftUI
 import MapKit
 import CoreLocation
 
+#if MESHTASTIC_IOS15
+extension UIColor {
+	func lighter() -> UIColor {
+		var hue: CGFloat = 0, saturation: CGFloat = 0, brightness: CGFloat = 0, alpha: CGFloat = 0
+		getHue(&hue, saturation: &saturation, brightness: &brightness, alpha: &alpha)
+		return UIColor(hue: hue, saturation: saturation * 0.7, brightness: min(brightness * 1.3, 1.0), alpha: alpha)
+	}
+}
+#endif
+
 struct AnimatedNodePin: View, Equatable {
 	let nodeColor: UIColor
 	let shortName: String?
@@ -40,7 +50,9 @@ struct AnimatedNodePin: View, Equatable {
 		if hasDetectionSensorMetrics {
 			Image(systemName: "sensor.fill")
 				.symbolRenderingMode(.palette)
+#if !MESHTASTIC_IOS15
 				.symbolEffect(.variableColor)
+#endif
 				.padding()
 				.foregroundStyle(swiftUIColor.isLight() ? .black : .white)
 				.background(swiftUIColor)

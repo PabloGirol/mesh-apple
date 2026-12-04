@@ -148,16 +148,14 @@ struct UserMessageRow: View {
 				
 				// Node Detail Tap
 				if !isCurrentUser {
-					NavigationLink(destination: {
-						if let nodeNum = message.fromUser?.num,
-						   let node = getNodeInfo(id: nodeNum, context: context) {
-							NodeDetail(node: node, nodeNum: nodeNum)
+					if let nodeNum = message.fromUser?.num,
+					   let node = getNodeInfo(id: nodeNum, context: context) {
+						NavigationLink(destination: NodeDetail(node: node, nodeNum: nodeNum)) {
+							CircleText(text: message.fromUser?.shortName ?? "?", color: Color(UIColor(hex: UInt32(nodeNum))), circleSize: 50)
 						}
-					}) {
-						CircleText(text: message.fromUser?.shortName ?? "?", color: Color(UIColor(hex: UInt32(message.fromUser?.num ?? 0))), circleSize: 50)
+						.buttonStyle(.plain)
+						.padding(.all, 5).offset(y: -7)
 					}
-					.buttonStyle(.plain)
-					.padding(.all, 5).offset(y: -7)
 				}
 				
 				VStack(alignment: isCurrentUser ? .trailing : .leading) {

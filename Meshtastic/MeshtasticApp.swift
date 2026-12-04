@@ -403,7 +403,9 @@ struct MeshtasticAppleApp: App {
 		.volumeWorldAlignment(.gravityAligned)
 		.restorationBehavior(.disabled)
 		.handlesExternalEvents(matching: [])
+		#endif
 
+		#if os(visionOS)
 		// The mesh as radios in a showcase. Same gates and environment as the spatial map volume.
 		ImmersiveSpace(id: ShowcaseScene.id) {
 			if Self.shouldInitializeAppServices, let coreDataStack, !appState.isDatabaseResetting {
@@ -420,7 +422,9 @@ struct MeshtasticAppleApp: App {
 		}
 		.immersionStyle(selection: $showcaseImmersion, in: .mixed, .progressive(0.35...1.0, initialAmount: 0.7), .full)
 		.immersiveEnvironmentBehavior(.coexist)
+		#endif
 
+		#if os(visionOS)
 		// A 360° environment around the app's windows. Its whiteboard shows the team roster, from
 		// the store when there is one; CinemaSpace leaves the board out during a database reset.
 		ImmersiveSpace(id: CinemaScene.id) {

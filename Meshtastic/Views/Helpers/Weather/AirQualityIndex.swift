@@ -6,6 +6,14 @@
 //
 import SwiftUI
 
+#if MESHTASTIC_IOS15
+extension ProgressViewStyle where Self == DefaultProgressViewStyle {
+	static var tinted: some ProgressViewStyle {
+		DefaultProgressViewStyle()
+	}
+}
+#endif
+
 enum AqiDisplayMode: Int, CaseIterable, Identifiable {
 
 	case pill = 0
@@ -55,7 +63,9 @@ struct AirQualityIndex: View {
 					Text("\(Int(aqi))")
 				}
 				ProgressView(value: Double(aqi), total: 500)
+#if !MESHTASTIC_IOS15
 					.tint(gradient)
+#endif
 			}
 			.accessibilityLabel(String(localized: "Air quality index", comment: "VoiceOver: label for the air quality index gauge"))
 			.accessibilityValue(Text("AQI \(aqi), \(aqiEnum.description)"))
@@ -70,7 +80,9 @@ struct AirQualityIndex: View {
 							.foregroundColor(.gray)
 					}
 					ProgressView(value: Double(aqi), total: 500)
+#if !MESHTASTIC_IOS15
 						.tint(gradient)
+#endif
 				}
 				Text(aqiEnum.description)
 					.font(.caption)
