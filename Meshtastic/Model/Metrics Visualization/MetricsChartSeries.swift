@@ -130,7 +130,7 @@ class MetricsChartSeries: ObservableObject, Identifiable {
 			unit: unit,
 			initialYAxisRange: initialYAxisRange,
 			minimumYAxisSpan: minimumYAxisSpan,
-			conversion: { $0 },
+			conversion: { $0 ?? 0 },
 			visible: visible,
 			chartType: chartType,
 			lineWidth: lineWidth,
@@ -158,7 +158,7 @@ extension MetricsChartSeries {
 		return ChartSeriesData(
 			id: id,
 			name: name,
-			color: foregroundStyle(nil)?.resolve(in: EnvironmentValues()) ?? .primary,
+			color: foregroundStyle(nil)?.resolve(in: EnvironmentValues()) ?? AnyShapeStyle(Color.primary),
 			chartType: chartType.toDGChartsType(),
 			points: points,
 			lineWidth: lineWidth,
@@ -198,9 +198,9 @@ extension MetricsChartSeries.ChartSeriesType {
 
 @objc extension TelemetryEntity {
 	var windSpeedAndDirection: WindSpeedAndDirection? {
-		guard let windSpeed = self.windSpeed else { return nil }
-
-		return WindSpeedAndDirection(windSpeed: windSpeed, windDirection: self.windDirection)
+		guard let windSpeed = self.windSpeed?.floatValue else { return nil }
+		let windDirection = self.windDirection?.int32Value
+		return WindSpeedAndDirection(windSpeed: windSpeed, windDirection: windDirection)
 	}
 }
 

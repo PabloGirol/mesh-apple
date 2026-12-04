@@ -1484,7 +1484,7 @@ extension MeshPackets {
 				entity.broadcastIntervalSecs = values.intervalSecs
 
 				// Rebuild the multi-target list from the incoming config (cascade replaces the old rows).
-				for old in entity.broadcastTargets ?? [] {
+				for old in entity.broadcastTargets ?? NSSet() {
 					if let managedOld = old as? NSManagedObject {
 						modelContext.delete(managedOld)
 					}
