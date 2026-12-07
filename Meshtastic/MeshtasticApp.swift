@@ -234,8 +234,8 @@ struct MeshtasticAppleApp: App {
 					}
 				}
 	}
-	#endif
 	}
+	#endif
 	}
 
 	/// Runs the work the app owes at backgrounding — the main-context save, then the
