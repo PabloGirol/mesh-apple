@@ -13,7 +13,7 @@ import Combine
 // MARK: - MapCameraPosition
 
 @available(iOS 15.0, *)
-public enum MapCameraPosition: Equatable {
+public enum MapCameraPosition {
     case automatic
     case region(MKCoordinateRegion)
     case camera(MapCamera)
@@ -30,7 +30,33 @@ public enum MapCameraPosition: Equatable {
 }
 
 @available(iOS 15.0, *)
-public struct MapCamera: Equatable {
+extension MapCameraPosition: Equatable {
+    public static func == (lhs: MapCameraPosition, rhs: MapCameraPosition) -> Bool {
+        switch (lhs, rhs) {
+        case (.automatic, .automatic):
+            return true
+        case (.region(let lhsRegion), .region(let rhsRegion)):
+            return lhsRegion.center.latitude == rhsRegion.center.latitude &&
+                   lhsRegion.center.longitude == rhsRegion.center.longitude &&
+                   lhsRegion.span.latitudeDelta == rhsRegion.span.latitudeDelta &&
+                   lhsRegion.span.longitudeDelta == rhsRegion.span.longitudeDelta
+        case (.camera(let lhsCamera), .camera(let rhsCamera)):
+            return lhsCamera == rhsCamera
+        case (.item(let lhsItem), .item(let rhsItem)):
+            return lhsItem === rhsItem
+        case (.rect(let lhsRect), .rect(let rhsRect)):
+            return lhsRect.origin.x == rhsRect.origin.x &&
+                   lhsRect.origin.y == rhsRect.origin.y &&
+                   lhsRect.size.width == rhsRect.size.width &&
+                   lhsRect.size.height == rhsRect.size.height
+        default:
+            return false
+        }
+    }
+}
+
+@available(iOS 15.0, *)
+public struct MapCamera {
     public let centerCoordinate: CLLocationCoordinate2D
     public let distance: CLLocationDistance
     public let heading: CLLocationDirection
@@ -41,6 +67,17 @@ public struct MapCamera: Equatable {
         self.distance = distance
         self.heading = heading
         self.pitch = pitch
+    }
+}
+
+@available(iOS 15.0, *)
+extension MapCamera: Equatable {
+    public static func == (lhs: MapCamera, rhs: MapCamera) -> Bool {
+        return lhs.centerCoordinate.latitude == rhs.centerCoordinate.latitude &&
+               lhs.centerCoordinate.longitude == rhs.centerCoordinate.longitude &&
+               lhs.distance == rhs.distance &&
+               lhs.heading == rhs.heading &&
+               lhs.pitch == rhs.pitch
     }
 }
 
@@ -121,24 +158,27 @@ public enum MapContentBuilder {
 }
 
 @available(iOS 15.0, *)
-public struct TupleMapContent<Content: MapContent>: MapContent {
+public struct TupleMapContent<Content>: MapContent {
+    public typealias Body = EmptyMapContent
     let content: Content
-    public var body: TupleMapContent<Content> { self }
+    public var body: EmptyMapContent { EmptyMapContent() }
     public init(_ content: Content) { self.content = content }
 }
 
 @available(iOS 15.0, *)
-public struct OptionalMapContent<Content: MapContent>: MapContent {
+public struct OptionalMapContent<Content>: MapContent {
+    public typealias Body = EmptyMapContent
     let content: Content?
-    public var body: OptionalMapContent<Content> { self }
+    public var body: EmptyMapContent { EmptyMapContent() }
     public init(_ content: Content?) { self.content = content }
 }
 
 @available(iOS 15.0, *)
-public struct ConditionalMapContent<TrueContent: MapContent, FalseContent: MapContent>: MapContent {
+public struct ConditionalMapContent<TrueContent, FalseContent>: MapContent {
+    public typealias Body = EmptyMapContent
     let first: TrueContent?
     let second: FalseContent?
-    public var body: ConditionalMapContent<TrueContent, FalseContent> { self }
+    public var body: EmptyMapContent { EmptyMapContent() }
     public init(first: TrueContent? = nil, second: FalseContent? = nil) {
         self.first = first
         self.second = second
@@ -146,9 +186,10 @@ public struct ConditionalMapContent<TrueContent: MapContent, FalseContent: MapCo
 }
 
 @available(iOS 15.0, *)
-public struct ArrayMapContent<Content: MapContent>: MapContent {
+public struct ArrayMapContent<Content>: MapContent {
+    public typealias Body = EmptyMapContent
     let components: [Content]
-    public var body: ArrayMapContent<Content> { self }
+    public var body: EmptyMapContent { EmptyMapContent() }
     public init(_ components: [Content]) { self.components = components }
 }
 

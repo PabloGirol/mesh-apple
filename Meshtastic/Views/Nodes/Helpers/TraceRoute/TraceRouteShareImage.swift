@@ -11,7 +11,7 @@ import OSLog
 import SwiftUI
 import UniformTypeIdentifiers
 
-#if os(iOS) && !targetEnvironment(macCatalyst)
+#if os(iOS) && !targetEnvironment(macCatalyst) && !MESHTASTIC_IOS15
 @available(iOS 16.0, *)
 /// A rendered trace route share image.
 ///

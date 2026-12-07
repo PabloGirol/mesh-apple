@@ -307,7 +307,10 @@ public final class DGChartViewportController: ObservableObject {
 // MARK: - Scroll/Zoom Environment
 
 private struct DGChartViewportControllerKey: EnvironmentKey {
-    static let defaultValue: DGChartViewportController = DGChartViewportController()
+    static var defaultValue: DGChartViewportController {
+        // Must be created on main actor since DGChartViewportController is @MainActor
+        MainActor.assumeIsolated { DGChartViewportController() }
+    }
 }
 
 public extension EnvironmentValues {

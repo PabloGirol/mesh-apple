@@ -6,6 +6,7 @@
 //  Updated for DGCharts iOS 15 compatibility
 //
 
+import CoreData
 import DGCharts
 import OSLog
 import SwiftUI

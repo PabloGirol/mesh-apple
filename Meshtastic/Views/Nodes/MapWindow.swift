@@ -18,7 +18,9 @@ struct MapWindow: View {
 	@StateObject private var router = Router()
 	@StateObject private var nodeFilters = NodeFilterParameters()
 	@State private var routerToken: UUID?
+	#if os(iOS) && !MESHTASTIC_IOS15
 	@Environment(\.dismissWindow) private var dismissWindow
+	#endif
 
 	var body: some View {
 		TabView {
@@ -30,9 +32,11 @@ struct MapWindow: View {
 		.frame(minWidth: 400, idealWidth: 900, maxWidth: .infinity, minHeight: 300, idealHeight: 700, maxHeight: .infinity)
 		.onChange(of: scenePhase) { _, newPhase in
 			if newPhase == .background {
+				#if os(iOS) && !MESHTASTIC_IOS15
 				if #available(iOS 17.0, macOS 14.0, *) {
 					dismissWindow(id: "meshmap-window")
 				}
+				#endif
 			}
 		}
 		.onAppear {
@@ -46,9 +50,11 @@ struct MapWindow: View {
 					&& $0.activationState != .unattached
 			}
 			if mainScenes.isEmpty {
+				#if os(iOS) && !MESHTASTIC_IOS15
 				if #available(iOS 17.0, macOS 14.0, *) {
 					dismissWindow(id: "meshmap-window")
 				}
+				#endif
 			}
 		}
 		.onDisappear {

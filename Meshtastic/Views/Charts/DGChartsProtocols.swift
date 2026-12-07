@@ -12,8 +12,8 @@ import UIKit
 
 // MARK: - Missing Typealiases from DGCharts framework
 
-/// Typealias for ChartDataSetBase from DGCharts framework
-public typealias ChartDataSetBase = DGCharts.ChartDataSetBase
+/// Typealias for ChartDataSet from DGCharts framework (DGCharts 5.x uses ChartDataSet, not ChartDataSetBase)
+public typealias ChartDataSetBase = DGCharts.ChartDataSet
 
 /// Typealias for DGChartColor - maps to UIColor for DGCharts compatibility
 public typealias DGChartColor = UIColor
@@ -313,9 +313,9 @@ public protocol DGChartSelectionConfig {
     var highlighter: DGChartHighlighter? { get }
 }
 
-/// Custom highlighter protocol - uses actual DGCharts ChartDataSetBase
+/// Custom highlighter protocol - uses actual DGCharts ChartDataSet
 public protocol DGChartHighlighter {
-    func getHighlight(x: Double, y: Double, dataSets: [DGCharts.ChartDataSetBase]) -> Highlight?
+    func getHighlight(x: Double, y: Double, dataSets: [ChartDataSetBase]) -> Highlight?
 }
 
 // Default selection configuration
@@ -478,20 +478,20 @@ public struct DGDefaultAnimationConfig: DGChartAnimationConfig {
 // MARK: - Fill Formatter Protocol (matches DGCharts FillFormatter)
 
 /// Protocol for fill formatter - matches DGCharts FillFormatter
-/// Uses actual DGCharts ChartDataSetBase and ChartDataProvider
+/// Uses actual DGCharts ChartDataSet and ChartDataProvider
 public protocol DGChartFillFormatter {
-    func getFillLinePosition(dataSet: DGCharts.ChartDataSetBase, dataProvider: ChartDataProvider) -> CGFloat
+    func getFillLinePosition(dataSet: ChartDataSetBase, dataProvider: ChartDataProvider) -> CGFloat
 }
 
 /// Default fill formatter implementation
 public struct DGDefaultFillFormatter: DGChartFillFormatter {
-    private let block: (DGCharts.ChartDataSetBase, ChartDataProvider) -> CGFloat
+    private let block: (ChartDataSetBase, ChartDataProvider) -> CGFloat
 
-    public init(block: @escaping (DGCharts.ChartDataSetBase, ChartDataProvider) -> CGFloat) {
+    public init(block: @escaping (ChartDataSetBase, ChartDataProvider) -> CGFloat) {
         self.block = block
     }
 
-    public func getFillLinePosition(dataSet: DGCharts.ChartDataSetBase, dataProvider: ChartDataProvider) -> CGFloat {
+    public func getFillLinePosition(dataSet: ChartDataSetBase, dataProvider: ChartDataProvider) -> CGFloat {
         block(dataSet, dataProvider)
     }
 }

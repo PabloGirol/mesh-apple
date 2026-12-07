@@ -8,9 +8,6 @@
 import SwiftUI
 import DGCharts
 
-// Disambiguate ChartGesture from DGCharts framework
-typealias ChartGesture = DGChartsProtocols.ChartGesture
-
 // MARK: - Line Chart Data Set
 
 /// Data set for line charts
@@ -582,11 +579,11 @@ private class IndexAxisValueFormatter: NSObject, AxisValueFormatter {
 }
 
 private class DefaultFillFormatter: NSObject, FillFormatter {
-    let block: (DGCharts.ChartDataSetBase, ChartDataProvider) -> CGFloat
-    init(block: @escaping (DGCharts.ChartDataSetBase, ChartDataProvider) -> CGFloat) {
+    let block: (ChartDataSetBase, ChartDataProvider) -> CGFloat
+    init(block: @escaping (ChartDataSetBase, ChartDataProvider) -> CGFloat) {
         self.block = block
     }
-    func getFillLinePosition(dataSet: DGCharts.ChartDataSetBase, dataProvider: ChartDataProvider) -> CGFloat {
+    func getFillLinePosition(dataSet: ChartDataSetBase, dataProvider: ChartDataProvider) -> CGFloat {
         block(dataSet, dataProvider)
     }
 }

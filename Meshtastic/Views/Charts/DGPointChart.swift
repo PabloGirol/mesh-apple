@@ -8,9 +8,6 @@
 import SwiftUI
 import DGCharts
 
-// Disambiguate ChartGesture from DGCharts framework
-typealias ChartGesture = DGChartsProtocols.ChartGesture
-
 // MARK: - Point Chart Data Set
 
 /// Data set for point/scatter charts

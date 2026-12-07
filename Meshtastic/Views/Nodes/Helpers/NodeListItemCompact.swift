@@ -370,10 +370,24 @@ struct DefaultIconCompact: View {
 	var variableValue: Double?
 
 	var body: some View {
-		Image(systemName: systemName, variableValue: variableValue)
+		#if !MESHTASTIC_IOS15
+		if #available(iOS 16.0, *) {
+			Image(systemName: systemName, variableValue: variableValue)
+				.symbolRenderingMode(.hierarchical)
+				.padding(.top, 2)
+				.font(.callout)
+		} else {
+			Image(systemName: systemName)
+				.symbolRenderingMode(.hierarchical)
+				.padding(.top, 2)
+				.font(.callout)
+		}
+		#else
+		Image(systemName: systemName)
 			.symbolRenderingMode(.hierarchical)
 			.padding(.top, 2)
 			.font(.callout)
+		#endif
 	}
 }
 

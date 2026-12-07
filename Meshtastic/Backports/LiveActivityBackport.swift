@@ -363,7 +363,7 @@ protocol ActivityProtocol: AnyObject {
 }
 
 @available(iOS 15.0, *)
-extension Activity: ActivityProtocol {
+extension Activity: ActivityProtocol where Attributes: ActivityAttributes {
     var displayTitle: String {
         "Meshtastic"
     }
@@ -391,7 +391,7 @@ extension Activity: ActivityProtocol {
 }
 
 @available(iOS 15.0, *)
-struct AnyActivity: Identifiable {
+public struct AnyActivity: Identifiable {
     let id: String
     let base: ActivityProtocol
 

@@ -425,12 +425,12 @@ final class MeshLiveActivityManager: ObservableObject {
 
     private typealias Attributes = MeshLiveActivityAttributes
     private typealias Content = MeshLiveActivityAttributes.ContentState
-    private typealias BackportActivity = LiveActivityBackport.Activity<Attributes>
-    private typealias BackportActivityContent = LiveActivityBackport.ActivityContent<Content>
-    private typealias BackportActivityRequest = LiveActivityBackport.ActivityRequest<Attributes>
-    private typealias BackportActivityDismissalPolicy = LiveActivityBackport.ActivityDismissalPolicy
-    private typealias BackportActivityAuthorizationInfo = LiveActivityBackport.ActivityAuthorizationInfo
-    private typealias BackportLiveActivityManager = LiveActivityBackport.LiveActivityManager
+    private typealias BackportActivity = Activity<Attributes>
+    private typealias BackportActivityContent = ActivityContent<Content>
+    private typealias BackportActivityRequest = ActivityRequest<Attributes>
+    private typealias BackportActivityDismissalPolicy = ActivityDismissalPolicy
+    private typealias BackportActivityAuthorizationInfo = ActivityAuthorizationInfo
+    private typealias BackportLiveActivityManager = LiveActivityManager
 
     /// Mesh status: no change for this long, and the activity reads as stale.
     /// LocalStats arrive about every 15 minutes.

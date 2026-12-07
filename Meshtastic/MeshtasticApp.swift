@@ -154,11 +154,9 @@ struct MeshtasticAppleApp: App {
 
 			// Initialize WatchConnectivity session
 			_ = WatchSessionManager.shared
-#if DEBUG
-			// Show tips in development — but not during marketing screenshot capture, where TipKit
+// Show tips in development — but not during marketing screenshot capture, where TipKit
 			// popovers would clutter the shots.
 			// TipKit is iOS 16+ only; no-op on iOS 15.
-#endif
 			if !UserDefaults.firstLaunch {
 				// If this is first launch, we will show onboarding screens which
 				// Step through the authorization process. Do not start discovery

@@ -11,21 +11,12 @@ import DGCharts
 // MARK: - Public API Exports
 
 // Chart Views (from DGChartsWrapper in Helpers/Charts - using actual DGCharts UIView types)
-public typealias DGLineChartView = DGLineChartView
-public typealias DGBarChartView = DGBarChartView
-public typealias DGCombinedChartView = DGCombinedChartView
-public typealias DGScatterChartView = DGScatterChartView
+// These types are defined in DGChartsWrapper.swift and are in the same module
+// No typealiases needed - they're directly accessible
 
 // Chart Series/Data (from DGChartsWrapper)
-public typealias DGChartSeries = DGChartSeries
-public typealias DGLineChartPoint = DGLineChartPoint
-public typealias DGBarChartPoint = DGBarChartPoint
-public typealias DGCombinedChartPoint = DGCombinedChartPoint
-public typealias DGChartSelection = DGChartSelection
-public typealias DGChartInteractionDelegate = DGChartInteractionDelegate
-public typealias DGChartXAxisConfig = DGChartXAxisConfig
-public typealias DGChartYAxisConfig = DGChartYAxisConfig
-public typealias DGRuleMark = DGRuleMark
+// These types are defined in DGChartsWrapper.swift and are in the same module
+// No typealiases needed - they're directly accessible
 
 // Axis (from DGCharts framework)
 public typealias DGChartAxisScaleType = DGChartAxisScale

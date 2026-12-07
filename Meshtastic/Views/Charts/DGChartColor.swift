@@ -425,7 +425,7 @@ public struct DGChartColorPalette {
         UIColor(red: 0.85, green: 0.69, blue: 0.87, alpha: 1),
         UIColor(red: 0.95, green: 0.73, blue: 0.80, alpha: 1),
         UIColor(red: 0.65, green: 0.87, blue: 0.85, alpha: 1),
-        UIColor(red: 0.73, blue: 0.76, green: 0.92, alpha: 1),
+        UIColor(red: 0.73, green: 0.76, blue: 0.92, alpha: 1),
     ])
 
     public static let dark = DGCategoricalColorScheme(colors: [

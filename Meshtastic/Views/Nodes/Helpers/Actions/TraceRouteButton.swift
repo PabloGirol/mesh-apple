@@ -41,8 +41,18 @@ struct TraceRouteButton: View {
 					Text("Trace Route (in \(completion.secondsRemaining.formatted(.number.precision(.fractionLength(0))))s)")
 						.foregroundStyle(.secondary)
 				} icon: {
-					Image("progress.ring.dashed", variableValue: completion.percentComplete)
+					#if !MESHTASTIC_IOS15
+					if #available(iOS 16.0, *) {
+						Image("progress.ring.dashed", variableValue: completion.percentComplete)
+							.foregroundStyle(.secondary)
+					} else {
+						Image("progress.ring.dashed")
+							.foregroundStyle(.secondary)
+					}
+					#else
+					Image("progress.ring.dashed")
 						.foregroundStyle(.secondary)
+					#endif
 				}.disabled(true)
 			} else {
 				Label {

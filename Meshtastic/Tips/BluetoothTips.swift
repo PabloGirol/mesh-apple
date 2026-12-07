@@ -6,7 +6,7 @@
 //
 import SwiftUI
 
-#if canImport(TipKit)
+#if canImport(TipKit) && !os(visionOS) && !MESHTASTIC_IOS15
 import TipKit
 
 struct ConnectionTip: Tip {
