@@ -132,7 +132,7 @@ final class LocationsHandler: NSObject {
 
 	/// Delegate method called when the location authorization status changes.
 	/// - Parameter manager: The CLLocationManager instance.
-	nonisolated func locationManagerDidChangeAuthorization(_ manager: CLLocationManager) {
+	@MainActor func locationManagerDidChangeAuthorization(_ manager: CLLocationManager) {
 		// Ensure the continuation exists before attempting to resume it.
 		// If it's nil, it means either no request was pending or it was already resumed (e.g., by the timeout).
 		guard let continuation = permissionContinuation else {

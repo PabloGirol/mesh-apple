@@ -236,6 +236,7 @@ final class WidgetTraceRouteRenderer {
 
 	/// The share card's map view — route lines, hop badges, SNR labels and
 	/// endpoint circles over the tiles — drawn to an image.
+	#if !MESHTASTIC_IOS15
 	private static func drawMap(frame: TraceRouteShareModel.MapFrame, tiles: UIImage, legs: TraceRouteLegs) -> UIImage? {
 		let renderer = ImageRenderer(content: TraceRouteShareMap(
 			frame: frame,
@@ -249,4 +250,10 @@ final class WidgetTraceRouteRenderer {
 		renderer.proposedSize = ProposedViewSize(frame.size)
 		return renderer.uiImage
 	}
+	#else
+	private static func drawMap(frame: TraceRouteShareModel.MapFrame, tiles: UIImage, legs: TraceRouteLegs) -> UIImage? {
+		// iOS 15 fallback: return nil (no map rendering available)
+		return nil
+	}
+	#endif
 }
