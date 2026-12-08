@@ -122,7 +122,7 @@ public final class Activity<Attributes: ActivityAttributes>: ObservableObject, I
     public var activityStateUpdates: AsyncStream<ActivityState> {
         AsyncStream { continuation in
             continuation.yield(activityState)
-            let observer = NotificationCenter.default.addObserver(forName: .activityStateChanged, object: self, queue: .main) { notification in
+            let observer = NotificationCenter.default.addObserver(forName: Notification.Name.activityStateChanged, object: self, queue: .main) { notification in
                 if let state = notification.userInfo?["state"] as? ActivityState {
                     continuation.yield(state)
                 }
@@ -173,15 +173,15 @@ public final class Activity<Attributes: ActivityAttributes>: ObservableObject, I
     }
 
     private func postUpdateNotification() {
-        NotificationCenter.default.post(name: .activityDidUpdate, object: self)
+        NotificationCenter.default.post(name: Notification.Name.activityDidUpdate, object: self)
     }
 
     private func postEndNotification() {
-        NotificationCenter.default.post(name: .activityDidEnd, object: self)
+        NotificationCenter.default.post(name: Notification.Name.activityDidEnd, object: self)
     }
 
     private func postStateChangeNotification() {
-        NotificationCenter.default.post(name: .activityStateChanged, object: self, userInfo: ["state": activityState])
+        NotificationCenter.default.post(name: Notification.Name.activityStateChanged, object: self, userInfo: ["state": activityState])
     }
 }
 
@@ -229,7 +229,7 @@ public final class LiveActivityManager: ObservableObject {
 
     // MARK: - Public API
 
-    public func request<Attributes: ActivityAttributes>(
+    public func request<Attributes: LiveActivityAttributesProtocol>(
         attributes: Attributes,
         content: ActivityContent<Attributes.ContentState>,
         pushType: ActivityRequest<Attributes>.PushType? = nil
@@ -332,7 +332,7 @@ public final class LiveActivityManager: ObservableObject {
 
     // MARK: - Notifications
 
-    private func scheduleLocalNotification(for activity: Any) {
+    private func scheduleLocalNotification(for activity: AnyActivity) {
         let content = UNMutableNotificationContent()
         content.title = activity.displayTitle
         content.body = activity.displayBody
@@ -352,7 +352,7 @@ public final class LiveActivityManager: ObservableObject {
 // MARK: - Type Erasure for Activities
 
 @available(iOS 15.0, *)
-protocol ActivityProtocol: AnyObject {
+public protocol ActivityProtocol: AnyObject {
     var id: String { get }
     var state: ActivityState { get }
     var displayTitle: String { get }
@@ -364,19 +364,19 @@ protocol ActivityProtocol: AnyObject {
 
 @available(iOS 15.0, *)
 extension Activity: ActivityProtocol where Attributes: ActivityAttributes {
-    var displayTitle: String {
+    public var displayTitle: String {
         "Meshtastic"
     }
 
-    var displayBody: String {
+    public var displayBody: String {
         "Live Activity active"
     }
 
-    var isValid: Bool {
+    public var isValid: Bool {
         activityState != .ended && activityState != .dismissed
     }
 
-    var persistableData: [String: Any]? {
+    public var persistableData: [String: Any]? {
         [
             "id": id,
             "attributes": try? JSONEncoder().encode(attributes),
@@ -385,32 +385,36 @@ extension Activity: ActivityProtocol where Attributes: ActivityAttributes {
         ]
     }
 
-    func refreshContent() async {
+    public func refreshContent() async {
         // Override in subclasses
     }
 }
 
 @available(iOS 15.0, *)
 public struct AnyActivity: Identifiable {
-    let id: String
+    public let id: String
     let base: ActivityProtocol
 
-    init<Attributes: ActivityAttributes>(_ activity: Activity<Attributes>) {
+    public init<Attributes: ActivityAttributes>(_ activity: Activity<Attributes>) {
         self.id = activity.id
         self.base = activity
     }
 
-    var state: ActivityState { base.state }
-    var displayTitle: String { base.displayTitle }
-    var displayBody: String { base.displayBody }
-    var isValid: Bool { base.isValid }
-    var persistableData: [String: Any]? { base.persistableData }
+    public var state: ActivityState { base.state }
+    public var displayTitle: String { base.displayTitle }
+    public var displayBody: String { base.displayBody }
+    public var isValid: Bool { base.isValid }
+    public var persistableData: [String: Any]? { base.persistableData }
+
+    func refreshContent() async {
+        await base.refreshContent()
+    }
 }
 
 // MARK: - Protocol for Attributes with Mode Key
 
 @available(iOS 15.0, *)
-protocol LiveActivityAttributesProtocol: ActivityAttributes {
+public protocol LiveActivityAttributesProtocol: ActivityAttributes {
     var modeKey: String { get }
 }
 

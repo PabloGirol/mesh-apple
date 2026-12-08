@@ -597,7 +597,7 @@ extension AccessoryManager {
 			throw error
 		}
 
-		var messageQuotesReplaced = payload.replacingOccurrences(of: "’", with: "'")
+		var messageQuotesReplaced = message.messagePayload.replacingOccurrences(of: "’", with: "'")
 		messageQuotesReplaced = messageQuotesReplaced.replacingOccurrences(of: "”", with: "\"")
 		guard let payloadData = messageQuotesReplaced.data(using: .utf8) else {
 			throw AccessoryError.ioFailed("Could not encode the message payload")

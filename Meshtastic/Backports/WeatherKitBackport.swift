@@ -64,9 +64,9 @@ public final class WeatherService: ObservableObject {
         let urlString = "\(baseURL)/weather?lat=\(location.coordinate.latitude)&lon=\(location.coordinate.longitude)&appid=\(apiKey)&units=metric"
         guard let url = URL(string: urlString) else { throw WeatherKitError.invalidURL }
 
-        let (data, response) = try await session.data(from: url)
+        let (data, httpResponse) = try await session.data(from: url)
 
-        guard let httpResponse = response as? HTTPURLResponse else {
+        guard let httpResponse = httpResponse as? HTTPURLResponse else {
             throw WeatherKitError.invalidResponse
         }
 
@@ -80,8 +80,8 @@ public final class WeatherService: ObservableObject {
 
         let decoder = JSONDecoder()
         decoder.dateDecodingStrategy = .secondsSince1970
-        let response = try decoder.decode(OWMCurrentResponse.self, from: data)
-        return response.toCurrentWeather()
+        let currentResponse = try decoder.decode(OWMCurrentResponse.self, from: data)
+        return currentResponse.toCurrentWeather()
     }
 
     // MARK: - Hourly Forecast
@@ -92,16 +92,16 @@ public final class WeatherService: ObservableObject {
         let urlString = "\(baseURL)/forecast?lat=\(location.coordinate.latitude)&lon=\(location.coordinate.longitude)&appid=\(apiKey)&units=metric&cnt=\(hours/3)"
         guard let url = URL(string: urlString) else { throw WeatherKitError.invalidURL }
 
-        let (data, response) = try await session.data(from: url)
+        let (data, httpResponse) = try await session.data(from: url)
 
-        guard let httpResponse = response as? HTTPURLResponse, httpResponse.statusCode == 200 else {
+        guard let httpResponse = httpResponse as? HTTPURLResponse, httpResponse.statusCode == 200 else {
             throw WeatherKitError.invalidResponse
         }
 
         let decoder = JSONDecoder()
         decoder.dateDecodingStrategy = .secondsSince1970
-        let response = try decoder.decode(OWMForecastResponse.self, from: data)
-        return response.list.map { $0.toHourlyWeather() }
+        let forecastResponse = try decoder.decode(OWMForecastResponse.self, from: data)
+        return forecastResponse.list.map { $0.toHourlyWeather() }
     }
 
     // MARK: - Daily Forecast
@@ -113,17 +113,17 @@ public final class WeatherService: ObservableObject {
         let urlString = "https://api.openweathermap.org/data/3.0/onecall?lat=\(location.coordinate.latitude)&lon=\(location.coordinate.longitude)&appid=\(apiKey)&units=metric&exclude=current,minutely,hourly,alerts"
         guard let url = URL(string: urlString) else { throw WeatherKitError.invalidURL }
 
-        let (data, response) = try await session.data(from: url)
+        let (data, httpResponse) = try await session.data(from: url)
 
-        guard let httpResponse = response as? HTTPURLResponse, httpResponse.statusCode == 200 else {
+        guard let httpResponse = httpResponse as? HTTPURLResponse, httpResponse.statusCode == 200 else {
             // Fallback to 5-day forecast
             return try await dailyForecastFallback(for: location, days: days)
         }
 
         let decoder = JSONDecoder()
         decoder.dateDecodingStrategy = .secondsSince1970
-        let response = try decoder.decode(OWMOneCallResponse.self, from: data)
-        return response.daily.prefix(days).map { $0.toDailyWeather() }
+        let oneCallResponse = try decoder.decode(OWMOneCallResponse.self, from: data)
+        return oneCallResponse.daily.prefix(days).map { $0.toDailyWeather() }
     }
 
     private func dailyForecastFallback(for location: CLLocation, days: Int) async throws -> [DailyWeather] {
@@ -132,16 +132,16 @@ public final class WeatherService: ObservableObject {
         let urlString = "\(baseURL)/forecast/daily?lat=\(location.coordinate.latitude)&lon=\(location.coordinate.longitude)&appid=\(apiKey)&units=metric&cnt=\(days)"
         guard let url = URL(string: urlString) else { throw WeatherKitError.invalidURL }
 
-        let (data, response) = try await session.data(from: url)
+        let (data, httpResponse) = try await session.data(from: url)
 
-        guard let httpResponse = response as? HTTPURLResponse, httpResponse.statusCode == 200 else {
+        guard let httpResponse = httpResponse as? HTTPURLResponse, httpResponse.statusCode == 200 else {
             throw WeatherKitError.invalidResponse
         }
 
         let decoder = JSONDecoder()
         decoder.dateDecodingStrategy = .secondsSince1970
-        let response = try decoder.decode(OWMDailyForecastResponse.self, from: data)
-        return response.list.map { $0.toDailyWeather() }
+        let dailyResponse = try decoder.decode(OWMDailyForecastResponse.self, from: data)
+        return dailyResponse.list.map { $0.toDailyWeather() }
     }
 
     // MARK: - Weather Attribution
@@ -411,6 +411,24 @@ private struct OWMCurrentResponse: Codable {
         default: return "cloud.fill"
         }
     }
+
+    static func mapIconToSymbolStatic(_ icon: String) -> String {
+        let base = String(icon.dropLast()) // Remove 'd' or 'n'
+        let isNight = icon.hasSuffix("n")
+
+        switch base {
+        case "01": return isNight ? "moon.stars.fill" : "sun.max.fill"
+        case "02": return isNight ? "cloud.moon.fill" : "cloud.sun.fill"
+        case "03": return "cloud.fill"
+        case "04": return "cloud.fill"
+        case "09": return "cloud.rain.fill"
+        case "10": return isNight ? "cloud.moon.rain.fill" : "cloud.sun.rain.fill"
+        case "11": return "cloud.bolt.rain.fill"
+        case "13": return "cloud.snow.fill"
+        case "50": return "cloud.fog.fill"
+        default: return "cloud.fill"
+        }
+    }
 }
 
 private struct OWMForecastResponse: Codable {
@@ -457,7 +475,7 @@ private struct OWMForecastResponse: Codable {
             let hour = Calendar.current.component(.hour, from: date)
             let isDaylight = hour >= 6 && hour < 20
 
-            let symbolName = OWMCurrentResponse().mapIconToSymbol(weather.icon)
+            let symbolName = OWMCurrentResponse.mapIconToSymbolStatic(weather.icon)
 
             return HourlyWeather(
                 date: date,
@@ -518,7 +536,7 @@ private struct OWMOneCallResponse: Codable {
             let sunrise = Date(timeIntervalSince1970: sunrise)
             let sunset = Date(timeIntervalSince1970: sunset)
 
-            let symbolName = OWMCurrentResponse().mapIconToSymbol(weather.icon)
+            let symbolName = OWMCurrentResponse.mapIconToSymbolStatic(weather.icon)
 
             return DailyWeather(
                 date: date,
@@ -576,7 +594,7 @@ private struct OWMDailyForecastResponse: Codable {
             let sunrise = date // Approximate
             let sunset = date.addingTimeInterval(12 * 3600) // Approximate
 
-            let symbolName = OWMCurrentResponse().mapIconToSymbol(weather.icon)
+            let symbolName = OWMCurrentResponse.mapIconToSymbolStatic(weather.icon)
 
             return DailyWeather(
                 date: date,

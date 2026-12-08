@@ -293,12 +293,12 @@ public final class MapProxy: ObservableObject {
 
     public func convert(_ rect: CGRect, to coordinateSpace: CoordinateSpace = .global) -> MKMapRect? {
         guard let mapView = mapView else { return nil }
-        return mapView.convert(rect, toRectTo: nil)
+        return mapView.convert(rect, toRectTo: mapView)
     }
 
     public func convert(_ mapRect: MKMapRect, to coordinateSpace: CoordinateSpace = .global) -> CGRect? {
         guard let mapView = mapView else { return nil }
-        return mapView.convert(mapRect, toRectTo: nil)
+        return mapView.convert(mapRect, toRectTo: mapView)
     }
 
     // Visible region

@@ -6,18 +6,20 @@
 //
 import SwiftUI
 
-#if canImport(TipKit)
+#if canImport(TipKit) && !MESHTASTIC_IOS15
 import TipKit
 
 struct PersistentTip: TipViewStyle {
 	func makeBody(configuration: Configuration) -> some View {
 		HStack(alignment: .top, spacing: 14) {
-			if let image = configuration.image {
-				image
-					.font(.system(size: 28, weight: .medium))
-					.foregroundStyle(.tint)
-					.frame(width: 44, height: 44)
-					.background(Color.accentColor.opacity(0.12), in: RoundedRectangle(cornerRadius: 10))
+			if #available(iOS 17.0, *) {
+				if let image = configuration.image {
+					image
+						.font(.system(size: 28, weight: .medium))
+						.foregroundStyle(.tint)
+						.frame(width: 44, height: 44)
+						.background(Color.accentColor.opacity(0.12), in: RoundedRectangle(cornerRadius: 10))
+				}
 			}
 			VStack(alignment: .leading, spacing: 4) {
 				if let title = configuration.title {
@@ -31,20 +33,22 @@ struct PersistentTip: TipViewStyle {
 						.foregroundStyle(.secondary)
 						.fixedSize(horizontal: false, vertical: true)
 				}
-				if !configuration.actions.isEmpty {
-					HStack(spacing: 12) {
-						ForEach(configuration.actions) { action in
-							Button(action: action.handler) {
-								action.label()
-									.font(.caption)
-									.fontWeight(.medium)
+				if #available(iOS 17.0, *) {
+					if !configuration.actions.isEmpty {
+						HStack(spacing: 12) {
+							ForEach(configuration.actions) { action in
+								Button(action: action.handler) {
+									action.label()
+										.font(.caption)
+										.fontWeight(.medium)
+								}
+								.buttonStyle(.bordered)
+								.buttonBorderShape(.capsule)
+								.controlSize(.small)
 							}
-							.buttonStyle(.bordered)
-							.buttonBorderShape(.capsule)
-							.controlSize(.small)
 						}
+						.padding(.top, 4)
 					}
-					.padding(.top, 4)
 				}
 			}
 		}

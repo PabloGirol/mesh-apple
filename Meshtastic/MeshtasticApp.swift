@@ -434,4 +434,3 @@ struct MeshtasticAppleApp: App {
 		#endif
 	}
 }
-}
