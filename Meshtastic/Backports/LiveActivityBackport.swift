@@ -122,7 +122,7 @@ public final class Activity<Attributes: ActivityAttributes>: ObservableObject, I
     public var activityStateUpdates: AsyncStream<ActivityState> {
         AsyncStream { continuation in
             continuation.yield(activityState)
-            let observer = NotificationCenter.default.addObserver(forName: Notification.Name.activityStateChanged, object: self, queue: .main) { notification in
+            let observer = NotificationCenter.default.addObserver(forName: Foundation.Notification.Name.activityStateChanged, object: self, queue: .main) { notification in
                 if let state = notification.userInfo?["state"] as? ActivityState {
                     continuation.yield(state)
                 }
@@ -173,15 +173,15 @@ public final class Activity<Attributes: ActivityAttributes>: ObservableObject, I
     }
 
     private func postUpdateNotification() {
-        NotificationCenter.default.post(name: Notification.Name.activityDidUpdate, object: self)
+        NotificationCenter.default.post(name: Foundation.Notification.Name.activityDidUpdate, object: self)
     }
 
     private func postEndNotification() {
-        NotificationCenter.default.post(name: Notification.Name.activityDidEnd, object: self)
+        NotificationCenter.default.post(name: Foundation.Notification.Name.activityDidEnd, object: self)
     }
 
     private func postStateChangeNotification() {
-        NotificationCenter.default.post(name: Notification.Name.activityStateChanged, object: self, userInfo: ["state": activityState])
+        NotificationCenter.default.post(name: Foundation.Notification.Name.activityStateChanged, object: self, userInfo: ["state": activityState])
     }
 }
 
@@ -246,7 +246,7 @@ public final class LiveActivityManager: ObservableObject {
         activities.append(anyActivity)
 
         // Schedule local notification for lock screen
-        scheduleLocalNotification(for: activity)
+        scheduleLocalNotification(for: anyActivity)
 
         // Start background task for updates
         startBackgroundTask()
@@ -436,10 +436,10 @@ public struct LiveActivityBanner<Content: View>: View {
 // MARK: - Notification Names
 
 @available(iOS 15.0, *)
-extension Notification.Name {
-    static let activityDidUpdate = Notification.Name("LiveActivityBackport.ActivityDidUpdate")
-    static let activityDidEnd = Notification.Name("LiveActivityBackport.ActivityDidEnd")
-    static let activityStateChanged = Notification.Name("LiveActivityBackport.ActivityStateChanged")
+extension Foundation.Notification.Name {
+    static let activityDidUpdate = Foundation.Notification.Name("LiveActivityBackport.ActivityDidUpdate")
+    static let activityDidEnd = Foundation.Notification.Name("LiveActivityBackport.ActivityDidEnd")
+    static let activityStateChanged = Foundation.Notification.Name("LiveActivityBackport.ActivityStateChanged")
 }
 
 // MARK: - Dynamic Island Simulation (iOS 15)
