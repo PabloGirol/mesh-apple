@@ -304,7 +304,7 @@ extension AccessoryManager {
 		} else {
 			try await self.send(heartbeatToRadio)
 		}
-		await self.heartbeatResponseTimer?.reset(delay: .seconds(5.0))
+		await self.heartbeatResponseTimer?.reset(delay: 5.0)
 	}
 	
 	public func sendTime() async throws {
@@ -424,7 +424,7 @@ extension AccessoryManager {
 						newMessage.replyID = replyID
 					}
 					newMessage.messagePayload = message
-					newMessage.messagePayloadMarkdown = generateMessageMarkdown(message: message)
+					newMessage.messagePayloadMarkdown = MeshPackets.generateMessageMarkdown(message: message)
 					newMessage.read = true
 
 					let dataType = PortNum.textMessageApp
@@ -571,7 +571,7 @@ extension AccessoryManager {
 		// Not a silent return the way the first send treats an empty draft: there is no draft
 		// here, just a stored message with nothing in it. Returning would tell the caller the
 		// resend succeeded, and the channel path would report the message as sent.
-		guard let payload = message.messagePayload, !payload.isEmpty else {
+		guard !message.messagePayload.isEmpty else {
 			Logger.mesh.error("🚫 Cannot resend \(message.messageId, privacy: .public); it has no payload")
 			throw AccessoryError.ioFailed("Cannot resend a message with no payload")
 		}

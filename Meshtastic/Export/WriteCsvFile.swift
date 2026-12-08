@@ -8,6 +8,20 @@
 import SwiftUI
 import OSLog
 
+// Helper to format NSNumber for CSV (Swift 5.9 / iOS 15 compatible)
+private func formatNumber(_ number: NSNumber?) -> String {
+	guard let number = number else { return "" }
+	return number.stringValue
+}
+
+private func formatDate(_ date: Date?) -> String {
+	guard let date = date else { return "" }
+	let formatter = DateFormatter()
+	formatter.locale = Locale(identifier: "en_US_POSIX")
+	formatter.dateFormat = "yyyy-MM-dd HH:mm:ss"
+	return formatter.string(from: date)
+}
+
 func telemetryToCsvFile<S: Sequence>(telemetry: S, metricsType: Int) -> String where S.Element == TelemetryEntity {
 	var csvString: String = ""
 	if metricsType == 0 {
@@ -15,99 +29,99 @@ func telemetryToCsvFile<S: Sequence>(telemetry: S, metricsType: Int) -> String w
 		csvString = "\("battery.level".localized), \("Voltage".localized), \("Channel Utilization".localized), \("airtime".localized), \("Uptime".localized), \("Timestamp".localized)"
 		for dm in telemetry where dm.metricsType == 0 {
 			csvString += "\n"
-			csvString += dm.batteryLevel?.formatted(.number.grouping(.never)) ?? ""
+			csvString += formatNumber(dm.batteryLevel)
 			csvString += ", "
-			csvString += dm.voltage?.formatted(.number.grouping(.never)) ?? ""
+			csvString += formatNumber(dm.voltage)
 			csvString += ", "
-			csvString += dm.channelUtilization?.formatted(.number.grouping(.never)) ?? ""
+			csvString += formatNumber(dm.channelUtilization)
 			csvString += ", "
-			csvString += dm.airUtilTx?.formatted(.number.grouping(.never)) ?? ""
+			csvString += formatNumber(dm.airUtilTx)
 			csvString += ", "
-			csvString += dm.uptimeSeconds?.formatted(.number.grouping(.never)) ?? ""
+			csvString += formatNumber(dm.uptimeSeconds)
 			csvString += ", "
-			csvString += dm.time?.formatted(date: .numeric, time: .shortened).replacing(",", with: "") ?? ""
+			csvString += formatDate(dm.time)
 		}
 	} else if metricsType == 1 {
 		// Create Environment Telemetry Header
 		csvString = "Temperature, Relative Humidity, Barometric Pressure, Indoor Air Quality, Gas Resistance, \("Timestamp".localized)"
 		for dm in telemetry where dm.metricsType == 1 {
 			csvString += "\n"
-			csvString += dm.temperature?.formatted(.number.grouping(.never)) ?? ""
+			csvString += formatNumber(dm.temperature)
 			csvString += ", "
-			csvString += dm.relativeHumidity?.formatted(.number.grouping(.never)) ?? ""
+			csvString += formatNumber(dm.relativeHumidity)
 			csvString += ", "
-			csvString += dm.barometricPressure?.formatted(.number.grouping(.never)) ?? ""
+			csvString += formatNumber(dm.barometricPressure)
 			csvString += ", "
-			csvString += dm.iaq?.formatted(.number.grouping(.never)) ?? ""
+			csvString += formatNumber(dm.iaq)
 			csvString += ", "
-			csvString += dm.gasResistance?.formatted(.number.grouping(.never)) ?? ""
+			csvString += formatNumber(dm.gasResistance)
 			csvString += ", "
-			csvString += dm.time?.formatted(date: .numeric, time: .shortened).replacing(",", with: "") ?? ""
+			csvString += formatDate(dm.time)
 		}
 	} else if metricsType == 2 {
 		// Create Power Metrics Header
 		csvString = "Channel 1 Voltage, Channel 1 Current, Channel 2 Voltage, Channel 2 Current, Channel 3 Voltage, Channel 3 Current, \("Timestamp".localized)"
 		for dm in telemetry where dm.metricsType == 2 {
 			csvString += "\n"
-			csvString += dm.powerCh1Voltage?.formatted(.number.grouping(.never)) ?? ""
+			csvString += formatNumber(dm.powerCh1Voltage)
 			csvString += ", "
-			csvString += dm.powerCh1Current?.formatted(.number.grouping(.never)) ?? ""
+			csvString += formatNumber(dm.powerCh1Current)
 			csvString += ", "
-			csvString += dm.powerCh2Voltage?.formatted(.number.grouping(.never)) ?? ""
+			csvString += formatNumber(dm.powerCh2Voltage)
 			csvString += ", "
-			csvString += dm.powerCh2Current?.formatted(.number.grouping(.never)) ?? ""
+			csvString += formatNumber(dm.powerCh2Current)
 			csvString += ", "
-			csvString += dm.powerCh3Voltage?.formatted(.number.grouping(.never)) ?? ""
+			csvString += formatNumber(dm.powerCh3Voltage)
 			csvString += ", "
-			csvString += dm.powerCh3Current?.formatted(.number.grouping(.never)) ?? ""
+			csvString += formatNumber(dm.powerCh3Current)
 			csvString += ", "
-			csvString += dm.time?.formatted(date: .numeric, time: .shortened).replacing(",", with: "") ?? ""
+			csvString += formatDate(dm.time)
 		}
 	} else if metricsType == 3 {
 		// Create Air Quality Metrics Header (particulate matter, µg/m³)
 		csvString = "PM1.0 Std, PM2.5 Std, PM10 Std, PM1.0 Env, PM2.5 Env, PM10 Env, \("Timestamp".localized)"
 		for dm in telemetry where dm.metricsType == 3 {
 			csvString += "\n"
-			csvString += dm.pm10Standard?.formatted(.number.grouping(.never)) ?? ""
+			csvString += formatNumber(dm.pm10Standard)
 			csvString += ", "
-			csvString += dm.pm25Standard?.formatted(.number.grouping(.never)) ?? ""
+			csvString += formatNumber(dm.pm25Standard)
 			csvString += ", "
-			csvString += dm.pm100Standard?.formatted(.number.grouping(.never)) ?? ""
+			csvString += formatNumber(dm.pm100Standard)
 			csvString += ", "
-			csvString += dm.pm10Environmental?.formatted(.number.grouping(.never)) ?? ""
+			csvString += formatNumber(dm.pm10Environmental)
 			csvString += ", "
-			csvString += dm.pm25Environmental?.formatted(.number.grouping(.never)) ?? ""
+			csvString += formatNumber(dm.pm25Environmental)
 			csvString += ", "
-			csvString += dm.pm100Environmental?.formatted(.number.grouping(.never)) ?? ""
+			csvString += formatNumber(dm.pm100Environmental)
 			csvString += ", "
-			csvString += dm.time?.formatted(date: .numeric, time: .shortened).replacing(",", with: "") ?? ""
+			csvString += formatDate(dm.time)
 		}
 	} else if metricsType == 4 {
 		// Create Local Stats Header
 		csvString = "Noise Floor, Uptime, Relayed, Canceled, Dupes, Packets Tx, Packets Rx, Bad Rx, Nodes Online, Total Nodes, \("Timestamp".localized)"
 		for dm in telemetry where dm.metricsType == 4 {
 			csvString += "\n"
-			csvString += dm.noiseFloor?.formatted(.number.grouping(.never)) ?? ""
+			csvString += formatNumber(dm.noiseFloor)
 			csvString += ", "
-			csvString += dm.uptimeSeconds?.formatted(.number.grouping(.never)) ?? ""
+			csvString += formatNumber(dm.uptimeSeconds)
 			csvString += ", "
-			csvString += dm.numTxRelay.formatted(.number.grouping(.never))
+			csvString += formatNumber(dm.numTxRelay as NSNumber?)
 			csvString += ", "
-			csvString += dm.numTxRelayCanceled.formatted(.number.grouping(.never))
+			csvString += formatNumber(dm.numTxRelayCanceled as NSNumber?)
 			csvString += ", "
-			csvString += dm.numRxDupe.formatted(.number.grouping(.never))
+			csvString += formatNumber(dm.numRxDupe as NSNumber?)
 			csvString += ", "
-			csvString += dm.numPacketsTx.formatted(.number.grouping(.never))
+			csvString += formatNumber(dm.numPacketsTx as NSNumber?)
 			csvString += ", "
-			csvString += dm.numPacketsRx.formatted(.number.grouping(.never))
+			csvString += formatNumber(dm.numPacketsRx as NSNumber?)
 			csvString += ", "
-			csvString += dm.numPacketsRxBad.formatted(.number.grouping(.never))
+			csvString += formatNumber(dm.numPacketsRxBad as NSNumber?)
 			csvString += ", "
-			csvString += dm.numOnlineNodes.formatted(.number.grouping(.never))
+			csvString += formatNumber(dm.numOnlineNodes as NSNumber?)
 			csvString += ", "
-			csvString += dm.numTotalNodes.formatted(.number.grouping(.never))
+			csvString += formatNumber(dm.numTotalNodes as NSNumber?)
 			csvString += ", "
-			csvString += dm.time?.formatted(date: .numeric, time: .shortened).replacing(",", with: "") ?? ""
+			csvString += formatDate(dm.time)
 		}
 	}
 	return csvString
@@ -121,7 +135,7 @@ func detectionsToCsv(detections: [MessageEntity]) -> String {
 		csvString += "\n"
 		csvString += d.messagePayload ?? "Detection"
 		csvString += ", "
-		csvString += d.timestamp.formatted(date: .numeric, time: .shortened).replacing(",", with: "")
+		csvString += formatDate(d.timestamp)
 	}
 	return csvString
 }
@@ -140,7 +154,7 @@ func logToCsvFile(log: [OSLogEntryLog]) -> String {
 		csvString += ", "
 		csvString += String(l.composedMessage)
 		csvString += ", "
-		csvString += l.date.formatted(date: .numeric, time: .shortened).replacing(",", with: "")
+		csvString += formatDate(l.date)
 	}
 	return csvString
 }

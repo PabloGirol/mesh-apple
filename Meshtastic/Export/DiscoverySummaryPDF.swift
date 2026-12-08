@@ -206,7 +206,7 @@ enum DiscoverySummaryPDF {
 			}
 			let totalDwell = session.presetResults.reduce(0) { $0 + $1.dwellDurationSeconds }
 			if totalDwell > 0 {
-				drawRow("Total Dwell Time", formatDwellDuration(totalDwell))
+				drawRow("Total Dwell Time", formatDwellDuration(Int(totalDwell)))
 			}
 			drawRow("Total Unique Nodes", "\(session.totalUniqueNodes)")
 			drawRow("Text Messages", "\(session.totalTextMessages)")
