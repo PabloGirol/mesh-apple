@@ -282,24 +282,25 @@ struct MeshtasticAppleApp: App {
 	var body: some Scene {
 		Group {
 			WindowGroup(id: Self.mainWindowID) {
-			Group {
-			if Self.isRunningTests {
-				Color.clear
-			} else if Self.isChirpyOTADemo {
-				// Kept out of the release build's view type on purpose, not just behind a flag
-				// that is false there: the automatic RUM view naming reflects over these
-				// branches, and this type — which can never be on screen in release — was
-				// being reported as the view for everything that happened at the app root.
-				// See `trackScreen`.
-				#if DEBUG
-				FirmwareUpdateGameDemoHost()
-				#endif
-			} else if let coreDataStack {
-				// Stays mounted across a node switch so this window's router survives.
-				// The Core Data tree unmounts inside MainScene.
-				MainScene(coreDataStack: coreDataStack)
+				Group {
+				if Self.isRunningTests {
+					Color.clear
+				} else if Self.isChirpyOTADemo {
+					// Kept out of the release build's view type on purpose, not just behind a flag
+					// that is false there: the automatic RUM view naming reflects over these
+					// branches, and this type — which can never be on screen in release — was
+					// being reported as the view for everything that happened at the app root.
+					// See `trackScreen`.
+					#if DEBUG
+					FirmwareUpdateGameDemoHost()
+					#endif
+				} else if let coreDataStack {
+					// Stays mounted across a node switch so this window's router survives.
+					// The Core Data tree unmounts inside MainScene.
+					MainScene(coreDataStack: coreDataStack)
+				}
 			}
-		}
+			}
 		.onChange(of: lockdownCoordinator.state) { _, newState in
 				// US-3: when the coordinator resolves to .lockNowAcknowledged
 				// (either via inbound LOCKED status or a BLE disconnect race),
